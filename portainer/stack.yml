@@ -1,0 +1,63 @@
+# portainer/stack.yml — PROD
+# Consider This · nataliamacias.com: static site on nginx, behind Traefik.
+#
+# Deploy from a Git repository (Portainer → Stacks → Add stack → Repository):
+#   Repository URL : this repository or its Gitea mirror
+#   Reference      : refs/heads/main
+#   Compose path   : portainer/stack.yml
+#   (optional) GitOps updates: polling, or a webhook called after the image is published
+#
+# Prerequisites: the registry that holds the image added in Portainer → Registries (and trusted by
+# the Docker host if it is served over HTTP), and Traefik attached to the external "web" network
+# with the "websecure" entrypoint and the "le" certificate resolver.
+#
+# Stack environment variables:
+#   IMAGE     — (required) image without tag: <registry host>/<owner>/nataliamacias-web
+#   VERSION   — image tag. Default latest (last push to main). Pin a release (1.2.3) or a short SHA.
+#   SITE_HOST — main domain. Default nataliamacias.com (the address printed on the CV).
+#   WWW_HOST  — www domain, redirected (301) to SITE_HOST. Default www.nataliamacias.com.
+#
+# No "no-new-privileges": on some hosts it breaks the nginx entrypoint.
+# The image already runs nginx as a non-root user.
+
+services:
+
+  nataliamacias-web:
+    image: ${IMAGE:?set IMAGE to <registry host>/<owner>/nataliamacias-web}:${VERSION:-latest}
+    pull_policy: always
+    container_name: nataliamacias-web
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=web
+      # Main domain
+      - traefik.http.routers.nataliamacias.rule=Host(`${SITE_HOST:-nataliamacias.com}`)
+      - traefik.http.routers.nataliamacias.entrypoints=websecure
+      - traefik.http.routers.nataliamacias.tls.certresolver=le
+      - traefik.http.routers.nataliamacias.service=nataliamacias
+      # www → main domain (301, keeps path)
+      - traefik.http.routers.nataliamacias-www.rule=Host(`${WWW_HOST:-www.nataliamacias.com}`)
+      - traefik.http.routers.nataliamacias-www.entrypoints=websecure
+      - traefik.http.routers.nataliamacias-www.tls.certresolver=le
+      - traefik.http.routers.nataliamacias-www.middlewares=nataliamacias-www-redirect
+      - traefik.http.routers.nataliamacias-www.service=nataliamacias
+      - traefik.http.middlewares.nataliamacias-www-redirect.redirectregex.regex=^https?://[^/]+/(.*)
+      - traefik.http.middlewares.nataliamacias-www-redirect.redirectregex.replacement=https://${SITE_HOST:-nataliamacias.com}/$${1}
+      - traefik.http.middlewares.nataliamacias-www-redirect.redirectregex.permanent=true
+      # Backend
+      - traefik.http.services.nataliamacias.loadbalancer.server.port=8080
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  web:
+    external: true
