@@ -1,0 +1,688 @@
+/* =========================================================
+   SCROLL · la vista principal: la revista como una web que se
+   desliza. Mismos colores, letras y textos que el libro
+   (base.css + content.js); aquí solo va su maquetación.
+   Todo empieza por "s-" para no mezclarse con las páginas del libro.
+   ========================================================= */
+
+/* Tamaños de letra de la vista scroll: siguen al ANCHO de la pantalla
+   (en el libro siguen al alto de la página) */
+.scroll {
+  --s-body: clamp(16px, .45vw + 12px, 19px);     /* texto de lectura */
+  --s-lead: clamp(19px, .8vw + 13px, 25px);      /* entradillas */
+  --s-serif: clamp(24px, 2vw + 14px, 44px);      /* ganchos y citas en Playfair */
+  --s-gap: clamp(64px, 9vw, 140px);              /* aire arriba y abajo de cada sección */
+  --s-side: clamp(16px, 5vw, 64px);              /* margen a los lados (16 px en el móvil) */
+}
+.js[data-view="scroll"] body { background: var(--white); }
+
+/* ---------- La barra de arriba ----------
+   Logo a la izquierda, secciones (solo en ordenador) y, a la derecha,
+   el hueco de los botones SCROLL | BOOK y EN | ES (que van fijos). */
+.s-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  height: 56px;
+  padding: 0 250px 0 16px;
+  background: var(--white);
+  border-bottom: 1px solid var(--ink);
+  transition: transform .3s ease;
+}
+.s-bar.is-hidden { transform: translateY(-100%); }
+.s-bar__logo { display: block; flex: none; }
+.s-bar__logo .logo { height: 34px; width: auto; }
+.s-bar__nav { display: none; gap: clamp(16px, 2.4vw, 32px); }
+.s-bar__nav a {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1.5px solid transparent;
+}
+.s-bar__nav a:hover { border-bottom-color: currentColor; }
+@media (min-width: 900px) { .s-bar__nav { display: flex; } }
+@media (max-width: 600px) { .s-bar { padding-right: 236px; } }
+@media (prefers-reduced-motion: reduce) { .s-bar { transition: none; } }
+
+/* ---------- Secciones ---------- */
+.s-sec { position: relative; padding: var(--s-gap) 0; }
+/* Grano de papel muy fino, como en las páginas del libro */
+.s-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  background-size: 260px 260px;
+  mix-blend-mode: multiply;
+  opacity: .09;
+}
+.s-wrap {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s-side);
+}
+.s-sec h1:focus, .s-sec h2:focus { outline: none; }
+.s-sec p { font-size: var(--s-body); line-height: 1.6; }
+.s-sec .t-kicker { font-size: var(--fs-small); line-height: 1.3; }   /* las etiquetas, siempre pequeñas */
+.s-arrow { display: inline-block; font-family: var(--font-body); font-weight: 400; }
+
+/* Bandas de color a todo el ancho */
+.s-band--pink      { background: var(--pink); }
+.s-band--turquoise { background: var(--turquoise); }
+.s-band--orange    { background: var(--orange); }
+.s-band--ink       { background: var(--ink); color: var(--white); }
+.s-feat.is-dark    { background: var(--page-bg); color: var(--white); }
+
+/* Títulos enormes (js/pages.js los ajusta a todo el ancho) */
+.s-title,
+.s-cover__masthead,
+.s-feat__title,
+.s-work__title { margin: 0; line-height: .86; white-space: nowrap; }
+.s-title:not([data-fit]) { font-size: clamp(48px, 9vw, 120px); }
+
+
+/* =========================================================
+   1 · PORTADA: CONSIDER THIS a todo el ancho, cover lines a los
+   lados (con foto: la foto en el centro), logo y "empieza a leer"
+   ========================================================= */
+.s-cover { padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 3vw, 40px); }
+.s-cover .s-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 56px - clamp(56px, 7vw, 96px));   /* la portada llena la primera pantalla */
+}
+.s-cover__masthead { text-align: center; }
+.s-cover__body {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 120px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 64px);
+}
+.s-cover.has-photo .s-cover__body { grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; }
+.s-cover__lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-cover__lines--right { text-align: right; }
+.s-cover__lines a { display: block; text-decoration: none; }
+.s-cover__name {
+  display: block;
+  margin-bottom: .55em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.s-cover__hook {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(22px, 1.8vw + 12px, 40px);
+  line-height: 1.1;
+}
+.s-cover__lines a:hover .s-cover__hook { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.s-cover__photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); }
+.s-cover__photo img { width: 100%; height: 100%; object-fit: cover; }
+.s-cover__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.s-cover__logo { width: clamp(64px, 6vw, 100px); }
+.s-cover__more { text-decoration: none; padding: 6px 0; }
+.s-cover__more .s-arrow { margin-left: .4em; animation: s-nudge 2.4s ease-in-out infinite; }
+@keyframes s-nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(4px); } }
+
+/* Móvil: CONSIDER / THIS en dos líneas y las cover lines en una columna */
+@media (max-width: 640px) {
+  .s-cover__masthead { text-align: left; }
+  .s-cover__word { display: block; }
+  .s-cover__word + .s-cover__word { text-align: right; }
+  .s-cover__body,
+  .s-cover.has-photo .s-cover__body { grid-template-columns: 1fr; gap: 22px; }
+  .s-cover__lines--right { text-align: left; }
+  .s-cover__photo { order: -1; }
+}
+
+
+/* =========================================================
+   2 · FRASE (rosa): la frase en Playfair, CONSIDER THIS. enorme
+   en blanco a todo el ancho, y el perfil abajo
+   ========================================================= */
+.s-statement__quote { margin: 0; }
+.s-statement__lead {
+  max-width: 14em;
+  margin: 0 0 .35em;
+  font-size: clamp(32px, 3.6vw + 12px, 80px) !important;
+  line-height: 1.08 !important;
+  color: var(--ink);
+}
+.s-statement__big { margin: 0; color: var(--white); line-height: .84 !important; white-space: nowrap; }
+@media (min-width: 700px) { .s-statement__big br { display: none; } }   /* en pantalla ancha, en una sola línea */
+.s-statement__profile {
+  display: flex;
+  flex-direction: column;
+  gap: .7em;
+  max-width: 34ch;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  font-size: var(--fs-small) !important;
+  line-height: 1.5 !important;
+  color: var(--ink);
+}
+
+
+/* =========================================================
+   3 · ÍNDICE: CONTENTS a la izquierda, la lista a la derecha
+   ========================================================= */
+.s-contents .s-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.s-contents__title {
+  position: sticky;
+  top: 88px;
+  margin: 0;
+  font-size: clamp(56px, 8vw, 132px);
+  line-height: .86;
+}
+.s-toc { list-style: none; margin: 0; padding: 0; }
+.s-toc + .s-toc { margin-top: clamp(24px, 3vw, 40px); }
+.s-contents__lists > .s-toc:first-child { border-top: 2px solid var(--ink); }
+.s-toc--sections:last-child { border-top: 2px solid var(--ink); }
+.s-toc li { border-bottom: 1px solid var(--grey-mid); }
+.s-toc__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  padding: clamp(12px, 1.4vw, 18px) 0;
+  text-decoration: none;
+}
+.s-toc__num {
+  flex: none;
+  width: 1.7em;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.4vw, 56px);
+  line-height: 1;
+  color: var(--orange);
+}
+.s-toc__text { flex: 1; display: flex; flex-direction: column; gap: .25em; }
+.s-toc__name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 1.6vw + 10px, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.s-toc__hook { font-size: clamp(16px, .6vw + 11px, 21px); line-height: 1.25; }
+.s-toc__item .s-arrow { flex: none; font-size: 20px; transition: transform .2s ease; }
+.s-toc__item:hover .s-toc__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.s-toc__item:hover .s-arrow { transform: translateY(4px); }
+@media (max-width: 760px) {
+  .s-contents .s-wrap { grid-template-columns: 1fr; }
+  .s-contents__title { position: static; }
+}
+
+
+/* =========================================================
+   4 · CARTA (turquesa): saludo enorme a la izquierda, la carta
+   a la derecha (cómoda de leer), firmada con el logo
+   ========================================================= */
+.s-letter .s-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.s-letter__head .t-kicker { margin: 0; }
+.s-letter__greeting {
+  margin: .25em 0 0;
+  font-size: clamp(56px, 6vw + 20px, 128px);
+  line-height: 1;
+}
+.s-letter__photo { margin: clamp(24px, 3vw, 40px) 0 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.s-letter__photo img { width: 100%; height: 100%; object-fit: cover; }
+.s-letter__body { max-width: 36em; padding-top: clamp(8px, 2.6vw, 44px); }
+.s-letter__body p { margin: 0 0 1.1em; font-size: var(--s-lead); line-height: 1.55; }
+.s-letter__sign { width: clamp(120px, 14vw, 200px); margin: clamp(20px, 3vw, 40px) 0 0 auto; }
+@media (max-width: 760px) {
+  .s-letter .s-wrap { grid-template-columns: 1fr; gap: 20px; }
+  .s-letter__body { padding-top: 0; }
+}
+
+
+/* =========================================================
+   5 · THE WORK: título a todo el ancho + la introducción
+   ========================================================= */
+.s-work { padding-bottom: calc(var(--s-gap) * .6); }
+.s-work__body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.s-work__text { grid-column: 2; max-width: 34em; margin: 0; font-size: var(--s-lead) !important; line-height: 1.5 !important; }
+@media (max-width: 760px) {
+  .s-work__body { grid-template-columns: 1fr; }
+  .s-work__text { grid-column: 1; }
+}
+
+
+/* =========================================================
+   6 · LOS PROYECTOS: cabecera, fotos enteras a sangre, entradilla
+   con letra capital (del color del proyecto), artículo en columnas,
+   y debajo lista / cita / vídeo / documentos.
+   ========================================================= */
+.s-feat { padding-top: calc(var(--s-gap) * .8); }
+/* Entre dos proyectos blancos, una línea fina (como el corte de una página) */
+.s-work + .s-feat,
+.s-feat + .s-feat:not(.is-dark):not(.has-title-block) { border-top: 1px solid var(--ink); }
+.s-feat__kicker { margin: 0 0 1em; }
+
+/* Cabecera: título a todo el ancho, y debajo el gancho (izquierda) y los datos (derecha) */
+.s-feat__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-top: clamp(18px, 2.4vw, 32px);
+}
+.s-feat__hook { margin: 0; font-size: var(--s-serif) !important; line-height: 1.12 !important; }
+.s-feat__facts p {
+  margin: 0 0 .5em;
+  font-size: var(--fs-small) !important;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.6 !important;
+  text-transform: uppercase;
+}
+.s-feat__facts p:last-child { margin: 0; }
+
+/* Logo como título (Late Batch): el logo a la izquierda, gancho y datos a la derecha */
+.s-feat__head--logo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.s-feat__head--logo .s-feat__kicker { grid-column: 1 / -1; }
+.s-feat__side .s-feat__facts { margin-top: clamp(16px, 2vw, 28px); }
+.s-feat__title--logo { margin: 0; }
+.s-feat__title--logo img { display: block; height: clamp(140px, 16vw, 230px); width: auto; max-width: 100%; }
+/* Logo grande (Phydelta): a todo el ancho del texto */
+.s-feat__title--logo.is-big img { width: 100%; height: auto; max-height: 58vh; object-fit: contain; object-position: left center; }
+
+/* Bloque de color con el título dentro (Inés: verde liquen, título en blanco) */
+.s-feat.has-title-block { padding-top: 0; }
+.s-title-block { padding: var(--s-gap) 0 clamp(28px, 4vw, 52px); color: var(--white); }
+.s-title-block .t-kicker { color: #111113; }
+.s-title-block + .s-feat__head { margin-top: clamp(28px, 4vw, 52px); }
+.s-title-block + .s-feat__head .s-feat__hook { margin-bottom: clamp(18px, 2.4vw, 32px); }
+
+/* Fotos: enteras (nunca recortadas). A sangre = de borde a borde de la pantalla */
+.s-photo { margin: 0; }
+.s-photo img { display: block; width: 100%; height: auto; }
+.s-photo--bleed { max-width: 1680px; margin-left: auto; margin-right: auto; }
+.s-photo--top { margin-top: clamp(36px, 5vw, 72px); }
+.s-photo--product { margin-top: clamp(48px, 7vw, 110px); }
+.s-photo--end { margin-top: clamp(48px, 7vw, 110px); }
+.s-photo--inset { max-width: 1100px; }
+/* Si el proyecto termina con una foto a sangre, la foto toca el borde de abajo */
+.s-feat:has(> .s-photo--end.s-photo--bleed:last-child) { padding-bottom: 0; }
+
+/* Entradilla con letra capital en Anton, del color del proyecto */
+.s-feat__body { margin-top: clamp(36px, 5vw, 72px); }
+.s-feat__lead {
+  display: flow-root;
+  max-width: 46em;
+  margin: 0 0 clamp(28px, 3.6vw, 48px);
+  font-size: var(--s-lead) !important;
+  line-height: 1.5 !important;
+}
+.s-feat__lead::first-letter {
+  float: left;
+  margin: .06em .12em 0 0;
+  font-family: var(--font-display);
+  font-size: 5.2em;
+  line-height: .8;
+  color: var(--accent);
+}
+
+/* El artículo en columnas (2 en ordenador, 1 en el móvil). Subtítulo al principio del párrafo */
+.s-feat__text { columns: 2; column-gap: clamp(32px, 4vw, 64px); }
+.s-feat__text p { margin: 0 0 1.1em; break-inside: avoid-column; }
+.s-sub {
+  margin-right: .5em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+@media (max-width: 820px) { .s-feat__text { columns: 1; } }
+
+/* Debajo del artículo: cita, lista, vídeo y documentos, en columnas */
+.s-feat__extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.s-feat__extras--1 { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+.s-feat__extras--product { display: block; }
+.s-feat__extras--product > .s-quote { margin-bottom: 0; }
+.s-feat__extras .t-kicker { margin: 0 0 1em; }
+.s-list__text { margin: 0; font-size: clamp(18px, .6vw + 13px, 23px) !important; line-height: 1.4 !important; }
+.s-quote { grid-column: 1 / -1; margin: 0; }
+.s-quote p { max-width: 22em; margin: 0; font-size: var(--s-serif) !important; line-height: 1.15 !important; }
+.s-quote--big p { max-width: 15em; font-size: clamp(34px, 3.2vw + 12px, 68px) !important; line-height: 1.05 !important; }
+
+/* Documentos y vídeo: una línea por enlace, con la flecha ↗ (se abren aparte) */
+.s-docs__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid currentColor; }
+.s-docs__list li { border-bottom: 1px solid var(--grey-mid); }
+.s-docs__list a,
+.s-docs__row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .35em;
+  padding: .85em 0;
+  text-decoration: none;
+}
+.s-docs__name { font-size: clamp(19px, .5vw + 15px, 24px); line-height: 1.2; }
+.s-docs__name.is-soon { color: var(--grey-text); }
+.s-docs__meta { font-size: var(--fs-small); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--grey-text); }
+.s-docs__list a:hover .s-docs__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+
+/* Página oscura (Late Batch): textos claros */
+.s-feat.is-dark .s-docs__list li { border-bottom-color: rgba(255, 255, 255, .3); }
+.s-feat.is-dark .s-docs__meta,
+.s-feat.is-dark .s-docs__name.is-soon { color: rgba(255, 255, 255, .78); }
+
+/* Móvil */
+@media (max-width: 760px) {
+  .s-feat__row { grid-template-columns: 1fr; align-items: start; }
+  .s-feat__head--logo { grid-template-columns: 1fr; gap: 18px; }
+  .s-feat__title--logo img { height: clamp(110px, 34vw, 160px); }
+}
+
+/* =========================================================
+   7 · PRÓXIMO PROYECTO: brand·it club (negro). Logo tal cual,
+   barra a rayas que se llena hasta el 72 % al verla, y Nati
+   asomándose por encima, en el borde de lo que ya se ha llenado.
+   ========================================================= */
+.s-next { --n: 0; }
+.s-next__tagline { margin: .45em 0 0; font-size: var(--s-serif) !important; line-height: 1.1 !important; color: var(--turquoise); }
+.s-next__body {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  margin-top: clamp(36px, 5vw, 72px);
+}
+.s-next__logo { margin: 0; max-width: 380px; }
+.s-next__logo img { width: 100%; height: auto; }
+.s-next__text p { margin: 0 0 1em; max-width: 36em; font-size: var(--s-lead) !important; line-height: 1.5 !important; }
+.s-next__text .s-next__facts,
+.s-next__text .s-next__handle {
+  font-size: var(--fs-small) !important;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.6 !important;
+  text-transform: uppercase;
+}
+.s-next__handle { margin: 0 !important; }
+.s-next__handle a { color: inherit; }
+.s-next__loading { margin-top: clamp(40px, 6vw, 88px); }
+.s-next__track { position: relative; padding-top: clamp(150px, 15vw, 230px); }
+.s-next__bar {
+  position: relative;
+  z-index: 2;
+  height: clamp(28px, 3vw, 44px);
+  border: 2px solid var(--white);
+  background: #1d1d1d;
+  overflow: hidden;
+}
+.s-next__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--n) * 1%);
+  background: repeating-linear-gradient(-45deg,
+    var(--turquoise) 0 14px, var(--orange) 14px 28px, var(--pink) 28px 42px);
+  background-size: 59.4px 59.4px;
+  animation: next-stripes 1.2s linear infinite;
+}
+.s-next__peek {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(clamp(28px, 3vw, 44px) * .5);
+  left: calc(var(--n) * 1%);
+  width: clamp(190px, 19vw, 290px);
+  height: clamp(170px, 17vw, 260px);       /* solo se ve de la cabeza al pecho */
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+.s-next__peek img { width: 100%; height: auto; }
+.s-next__label { display: flex; gap: .2em; margin: 1em 0 0 !important; }
+.s-next__pct { margin-left: auto; }
+.s-next__pct::after { content: counter(pct) "%"; counter-reset: pct var(--n); }
+.s-next__cursor { animation: next-blink 1s steps(1) infinite; }
+/* Se llena al aparecer en pantalla (js/scroll.js le pone .is-in) */
+.s-next.is-in { animation: next-load 2.6s cubic-bezier(.2, .7, .2, 1) .2s both; }
+.is-static .s-next { --n: var(--load); }
+@media (max-width: 760px) {
+  .s-next__body { grid-template-columns: 1fr; }
+  .s-next__logo { max-width: 240px; }
+}
+
+
+/* =========================================================
+   8 · WHAT I'M LOVING: moodboard. Fotos como recortes con cinta de
+   colores, un poco giradas; 2×2 (1 por fila en el móvil)
+   ========================================================= */
+.s-mood {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;                 /* las 4 tarjetas, igual de altas */
+  gap: clamp(48px, 5vw, 80px) clamp(28px, 4.4vw, 72px);
+  margin: clamp(40px, 6vw, 88px) 0 0;
+  padding: 0 clamp(0px, 1vw, 12px);
+  list-style: none;
+}
+.s-mood__card {
+  --tape: var(--turquoise);
+  position: relative;
+  padding: clamp(18px, 2vw, 30px) clamp(18px, 2vw, 30px) clamp(24px, 2.4vw, 36px);
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, .12), 0 12px 28px rgba(17, 17, 17, .16);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.s-mood__card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 50%;
+  width: 40%;
+  height: 18px;
+  background: var(--tape);
+  opacity: .9;
+  transform: translateX(-50%) rotate(-3deg);
+}
+.s-mood__card.mood--1 { --tape: var(--turquoise); transform: rotate(-1.2deg); }
+.s-mood__card.mood--2 { --tape: var(--orange);    transform: rotate(1deg); }
+.s-mood__card.mood--3 { --tape: var(--pink);      transform: rotate(.9deg); }
+.s-mood__card.mood--4 { --tape: var(--turquoise); transform: rotate(-1deg); }
+.s-mood__card:hover,
+.s-mood__card:focus-within { transform: rotate(0) scale(1.01); box-shadow: 0 2px 4px rgba(17, 17, 17, .14), 0 18px 36px rgba(17, 17, 17, .2); }
+.s-mood__pic { margin: 0 0 1em; }
+.s-mood__pic img,
+.s-mood__pic.is-empty { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--crop); }
+.s-mood__credit { margin-top: .7em; font-size: var(--fs-small); line-height: 1.3; color: var(--grey-text); }
+.s-mood__pic.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, var(--grey) 0 9px, #e3e6e9 9px 18px);
+}
+.s-mood__soon {
+  padding: .45em .9em;
+  background: var(--white);
+  color: var(--grey-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.s-mood__brand { margin: 0; font-size: clamp(24px, 1.6vw + 10px, 36px); font-weight: 400; line-height: .95; }
+.s-mood__line { margin: .5em 0 .3em; max-width: 40em; }
+.s-mood__link {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+@media (max-width: 640px) {
+  /* Móvil: una por fila, casi a todo el ancho (los textos son largos), alternando izquierda y derecha */
+  .s-mood { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 44px; padding: 0 6px; }
+  .s-mood__card { width: 95%; }
+  .s-mood__card:nth-child(even) { justify-self: end; }
+}
+
+
+/* =========================================================
+   9 · CITA (naranja): la frase de la carta + BOLD, BUT NEVER EMPTY.
+   ========================================================= */
+.s-interlude .t-kicker { margin: 0 0 clamp(28px, 4vw, 56px); }
+.s-interlude__big { margin: 0; line-height: .9 !important; white-space: nowrap; color: var(--ink); }
+.s-interlude .statement__block {           /* "never empty." en un bloque negro, como en el libro */
+  display: inline-block;
+  margin-top: .04em;
+  padding: .02em .08em .04em;
+  background: var(--ink);
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   10 · COLOFÓN: título a la izquierda, la lista a la derecha
+   ========================================================= */
+.s-colophon .s-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.s-colophon__title { margin: 0; font-size: clamp(56px, 7vw, 120px); line-height: .86; }
+.s-colophon__subtitle { margin: .4em 0 0 !important; font-size: var(--s-serif) !important; line-height: 1.15 !important; }
+.s-colophon__list { margin: 0; border-top: 2px solid var(--ink); }
+.s-colophon__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.4em;
+  padding: 1em 0;
+  border-bottom: 1px solid var(--grey-mid);
+}
+.s-colophon__row dt { font-size: var(--fs-small); font-weight: 700; letter-spacing: .2em; line-height: 1.5; text-transform: uppercase; }
+.s-colophon__row dd { margin: 0; font-size: var(--s-body); line-height: 1.5; }
+.s-colophon__row:last-child dd { font-family: var(--font-serif); font-style: italic; }
+@media (max-width: 760px) {
+  .s-colophon .s-wrap { grid-template-columns: 1fr; }
+  .s-colophon__row { grid-template-columns: 1fr; gap: .3em; }
+}
+
+
+/* =========================================================
+   11 · CONTACTO (negro): LET'S TALK, email, LinkedIn, CV y logo
+   ========================================================= */
+.s-contact .s-wrap { display: flex; flex-direction: column; }
+.s-contact__body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px 48px;
+  margin-top: clamp(36px, 5vw, 72px);
+}
+.s-contact__email {
+  display: inline-block;
+  font-size: clamp(26px, 2.6vw + 12px, 56px);
+  line-height: 1.1;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+.s-contact__email:hover { color: var(--pink); }
+.s-contact__links { display: flex; gap: 2em; margin: 1.4em 0 0; padding: 0; list-style: none; }
+.s-contact__links a {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .5);
+  padding-bottom: 3px;
+}
+.s-contact__links a:hover { border-bottom-color: var(--white); }
+.s-contact__cv { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.s-contact__logo { align-self: center; width: clamp(110px, 11vw, 180px); margin-top: clamp(56px, 8vw, 120px); }
+
+
+/* =========================================================
+   ENTRADA SUAVE: lo que aparece en pantalla sube un poco y se
+   enciende (js/scroll.js pone .is-in). Nunca con "reducir movimiento".
+   ========================================================= */
+.has-reveal .s-wrap > *,
+.has-reveal .s-photo {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.has-reveal .s-wrap > .is-in,
+.has-reveal .s-photo.is-in { opacity: 1; transform: none; }
+/* Lo que se coloca con su propio giro (las fotos del moodboard) no se mueve, solo se enciende */
+.has-reveal .s-mood.is-in { transform: none; }
+
+
+/* =========================================================
+   MÓVIL: últimos ajustes de toda la vista
+   ========================================================= */
+@media (max-width: 600px) {
+  .scroll { --s-gap: 64px; }
+  .s-feat { padding-top: 56px; }
+  .s-photo--top, .s-photo--product, .s-photo--end { margin-top: 40px; }
+  .s-feat__body { margin-top: 36px; }
+  .s-feat__lead::first-letter { font-size: 4.4em; }
+  .s-contact__body { flex-direction: column; align-items: flex-start; }
+  .s-contact__cv li, .s-contact__cv .btn-cv { width: 100%; text-align: center; }
+  .s-contact__cv { width: 100%; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-next.is-in { animation: none; --n: var(--load); }
+  .s-next__fill, .s-next__cursor { animation: none; }
+  .s-mood__card { transition: none; }
+  .s-cover__more .s-arrow { animation: none; }
+  .s-toc__item .s-arrow { transition: none; }
+}

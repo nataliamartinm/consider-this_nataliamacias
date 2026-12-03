@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consider This · by nat</title>
+  <meta name="description" content="Consider This: the portfolio and CV of Natalia Martín Macías, by nat.">
+  <!-- Antes de pintar nada: 1) "no-js" → "js" (sin JS, las páginas se ven una debajo de otra)
+       2) recuperamos el idioma guardado, para que no "parpadee" el inglés
+       3) recuperamos la vista guardada (SCROLL o BOOK) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.replace('no-js', 'js');
+      try {
+        var lang = localStorage.getItem('consider-this-lang');
+        if (lang === 'en' || lang === 'es') { root.lang = lang; root.dataset.lang = lang; }
+      } catch (e) {}
+      // 3) la vista: SCROLL (la principal) o BOOK. ?view=book en la dirección manda; si no, la guardada
+      var view = 'scroll';
+      try {
+        var saved = localStorage.getItem('consider-this-view');
+        if (saved === 'book' || saved === 'scroll') view = saved;
+      } catch (e) {}
+      var asked = (location.search.match(/[?&]view=(book|scroll)/) || [])[1];
+      root.dataset.view = asked || view;
+    })();
+  </script>
+  <link rel="preload" href="fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/scroll.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contents"><span lang="en">Skip to contents</span><span lang="es">Saltar al índice</span></a>
+
+  <!-- BOTONES (arriba a la derecha, en las dos vistas): SCROLL | BOOK y EN | ES -->
+  <div class="toggles">
+    <div class="lang-switch view-switch" role="group" aria-label="View / Vista" data-label-en="View" data-label-es="Vista">
+      <button type="button" data-set-view="scroll" aria-pressed="true" aria-label="Scroll view" data-label-en="Scroll view" data-label-es="Vista con scroll">Scroll</button>
+      <span class="lang-switch__bar" aria-hidden="true">|</span>
+      <button type="button" data-set-view="book" aria-pressed="false" aria-label="Book view" data-label-en="Book view" data-label-es="Vista revista">Book</button>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <span class="lang-switch__bar" aria-hidden="true">|</span>
+      <button type="button" data-set-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+    </div>
+  </div>
+
+  <!-- VISTA SCROLL (la principal): una web normal que se desliza, con los mismos textos y fotos.
+       La rellena js/scroll.js con js/content.js. -->
+  <div class="scroll" data-scroll>
+    <header class="s-bar" data-s-bar>
+      <a class="s-bar__logo" href="#cover"><img class="logo" src="assets/logo/logo_by-nat_black.svg" alt="by nat · Consider This"></a>
+      <nav class="s-bar__nav" aria-label="Sections / Secciones" data-label-en="Sections" data-label-es="Secciones">
+        <a href="#work"><span lang="en">Work</span><span lang="es">Proyectos</span></a>
+        <a href="#letter"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
+        <a href="#loving"><span lang="en">Loving</span><span lang="es">Me encanta</span></a>
+        <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+      </nav>
+    </header>
+    <main class="s-main" data-scroll-main></main>
+  </div>
+
+  <div class="stage">
+    <!-- LA REVISTA: cada <section class="page"> es una página. data-anchor = su "dirección" (#berillela…) -->
+    <main class="book" data-book>
+
+      <!-- 1 · PORTADA ============================================== -->
+      <section class="page page--cover cover" data-anchor="cover">
+        <!-- Cabecera gigante. El tamaño lo ajusta js/pages.js para que ocupe todo el ancho -->
+        <h1 class="cover__masthead t-display" data-fit>
+          <span class="cover__fit"><span class="cover__word">Consider</span> <span class="cover__word">This</span></span>
+        </h1>
+
+        <!-- HUECO PARA TU FOTO: se pone en js/content.js → pages.cover.photo (sale en las dos vistas).
+             La portada se reorganiza sola: la foto va en el centro, por delante de CONSIDER THIS. -->
+        <figure class="cover__photo" data-cover-photo></figure>
+
+        <!-- Cover lines: 3 a cada lado, en inglés en las dos versiones. Las rellena js/render.js
+             con el nombre y el gancho de cada proyecto (js/content.js). "0-3" = proyectos 1 a 3 -->
+        <ul class="cover__lines cover__lines--left" data-cover-lines="0-3"></ul>
+        <ul class="cover__lines cover__lines--right" data-cover-lines="3-6"></ul>
+
+        <!-- Logo abajo, en el centro -->
+        <img class="logo cover__logo" src="assets/logo/logo_by-nat_black.svg" alt="by nat">
+      </section>
+
+      <!-- 2–3 · ÍNDICE ============================================== -->
+      <!-- 2 · Página izquierda: aire, la frase de la carta y el perfil -->
+      <!-- La frase y el perfil: content.js → pages.welcome (los pinta js/render.js) -->
+      <template data-page="welcome"></template>
+
+      <!-- 3 · Página derecha: el índice (cada línea lleva a su página) -->
+      <section class="page page--contents toc" data-anchor="contents">
+        <h2 class="toc__title t-display">Contents</h2>
+        <!-- En el orden de la revista. Los números de página los pone js/render.js -->
+        <ol class="toc__list toc__list--sections toc__list--first">
+          <li><a class="toc__item" href="#letter"><span class="toc__text"><span class="toc__name">Editor's letter</span></span><span class="toc__page"><span class="sr-only">p.</span><span data-page-of="letter"></span></span></a></li>
+        </ol>
+        <!-- Los 6 proyectos: los rellena js/render.js (nombre, gancho y página) -->
+        <ol class="toc__list" data-toc-projects></ol>
+        <ol class="toc__list toc__list--sections">
+          <li><a class="toc__item" href="#loving"><span class="toc__text"><span class="toc__name">What I'm loving</span></span><span class="toc__page"><span class="sr-only">p.</span><span data-page-of="loving"></span></span></a></li>
+          <li><a class="toc__item" href="#colophon"><span class="toc__text"><span class="toc__name">Colophon</span></span><span class="toc__page"><span class="sr-only">p.</span><span data-page-of="colophon"></span></span></a></li>
+          <li><a class="toc__item" href="#contact"><span class="toc__text"><span class="toc__name">Contact + CV</span></span><span class="toc__page"><span class="sr-only">p.</span><span data-page-of="contact"></span></span></a></li>
+        </ol>
+        <p class="folio" aria-hidden="true" data-folio></p>
+      </section>
+
+      <!-- EL ORDEN DE LA REVISTA ==========================================
+           Cada <template> se convierte en páginas (js/render.js, con los textos de js/content.js).
+           Dobles páginas: izquierda = par, derecha = impar. La portada (1) y la contraportada
+           (la última, par) van solas. Total: 22 páginas. -->
+
+      <!-- 4–5 · Carta de la editora | "The work" (introducción a los proyectos) -->
+      <template data-page="letter"></template>
+      <template data-page="work"></template>
+
+      <!-- 6–17 · Los 6 proyectos (Berillela 3, Late Batch 1, los demás 2) -->
+      <template data-feature="berillela"></template>
+      <template data-feature="botanica-curada"></template>
+      <template data-feature="madres-sin-limites"></template>
+      <template data-feature="late-batch"></template>
+      <template data-feature="phydelta"></template>
+      <template data-feature="ines-macias"></template>
+
+      <!-- 18 · PRÓXIMO PROYECTO: brand·it club, "coming soon" (content.js → pages.next) -->
+      <template data-page="next"></template>
+
+      <!-- 19 · WHAT I'M LOVING: moodboard en una página (content.js → pages.loving) -->
+      <template data-page="loving"></template>
+
+      <!-- 20 · Cita a página completa (de la carta, content.js → pages.interlude), junto al colofón -->
+      <template data-page="interlude"></template>
+
+      <!-- 21 · Colofón -->
+      <template data-page="colophon"></template>
+
+      <!-- 22 · CONTRAPORTADA: contacto + CV (content.js → pages.contact) -->
+      <template data-page="contact"></template>
+
+    </main>
+  </div>
+
+  <!-- NAVEGACIÓN DISCRETA: volver al índice (arriba a la izquierda) + esquinas dobladas abajo -->
+  <nav class="nav" aria-label="Magazine">
+    <a class="nav__contents" href="#contents" data-to-contents>Contents</a>
+
+    <!-- Esquinas de la hoja un poco dobladas: se cogen y se arrastran, o un clic pasa la página -->
+    <button class="corner corner--prev" type="button" data-turn="prev" aria-label="Previous page">
+      <span class="corner__ear" aria-hidden="true"></span>
+    </button>
+    <button class="corner corner--next" type="button" data-turn="next" aria-label="Next page">
+      <span class="corner__ear" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <!-- Aviso invisible para lectores de pantalla: "Page 4–5 of 32" -->
+  <p class="sr-only" data-live aria-live="polite"></p>
+
+  <script src="js/content.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/lang.js"></script>
+</body>
+</html>

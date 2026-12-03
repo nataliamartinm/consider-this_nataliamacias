@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV · Natalia Martín Macías · by nat</title>
+  <meta name="description" content="CV of Natalia Martín Macías: bilingual creative who builds brands from idea to launch.">
+  <!-- Idioma: ?lang=en / ?lang=es (los botones de la revista) manda; si no, el guardado; si no, inglés -->
+  <script>
+    (function () {
+      var root = document.documentElement, lang = 'en';
+      try {
+        var saved = localStorage.getItem('consider-this-lang');
+        if (saved === 'en' || saved === 'es') lang = saved;
+      } catch (e) {}
+      var asked = (location.search.match(/[?&]lang=(en|es)/) || [])[1];
+      if (asked) lang = asked;
+      root.lang = lang;
+      root.dataset.lang = lang;
+    })();
+  </script>
+  <link rel="preload" href="../fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/cv.css">
+</head>
+<body class="cv-page">
+
+  <!-- Barra de pantalla (no se imprime): volver, EN | ES y descargar PDF -->
+  <div class="cv-tools" role="group" aria-label="CV">
+    <a class="cv-tools__back" href="../index.html"><span aria-hidden="true">←</span> <span lang="en">Back to the magazine</span><span lang="es">Volver a la revista</span></a>
+    <div class="cv-tools__right">
+      <div class="cv-lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+      <button class="btn-pdf" type="button" data-print><span lang="en">Download PDF</span><span lang="es">Descargar PDF</span></button>
+    </div>
+  </div>
+
+  <!-- LA HOJA A4. Los textos van en los dos idiomas (lang="en" / lang="es"); se ve el que toca.
+       Para cambiar un texto del CV, cámbialo aquí (en los dos idiomas). -->
+  <main class="cv">
+    <span class="cv__stripe" aria-hidden="true"></span>
+
+    <header class="cv__head">
+      <h1 class="cv__name t-display">Natalia Martín Macías</h1>
+      <p class="cv__line t-serif">
+        <span lang="en">Bilingual creative who builds brands from idea to launch</span>
+        <span lang="es">Creativa bilingüe: llevo marcas de la idea al lanzamiento</span>
+      </p>
+      <ul class="cv__contact">
+        <li><a href="mailto:n.martinm@outlook.com">n.martinm@outlook.com</a></li>
+        <li><a href="https://www.linkedin.com/in/natalia-mart%C3%ADn-mac%C3%ADas-a8484a33a">linkedin.com/in/natalia-martín-macías-a8484a33a</a></li>
+        <li><a href="https://nataliamacias.com">nataliamacias.com</a></li>
+        <li><span lang="en">Granada, Spain</span><span lang="es">Granada, España</span></li>
+      </ul>
+    </header>
+
+    <section class="cv__profile" aria-labelledby="cv-profile">
+      <h2 class="cv__h" id="cv-profile"><span lang="en">Profile</span><span lang="es">Perfil</span></h2>
+      <p lang="en">Marketing student at EIG Granada (ESIC) with eight years in Ireland behind me. I turn ideas into brands, campaigns and websites you can see, touch and remember.</p>
+      <p lang="es">Estudiante de marketing en EIG Granada (ESIC), con ocho años vividos en Irlanda. Convierto ideas en marcas, campañas y webs que se pueden ver, tocar y recordar.</p>
+    </section>
+
+    <div class="cv__cols">
+
+      <!-- COLUMNA IZQUIERDA: formación, idiomas, habilidades -->
+      <div class="cv__side">
+        <section aria-labelledby="cv-edu">
+          <h2 class="cv__h" id="cv-edu"><span lang="en">Education</span><span lang="es">Formación</span></h2>
+          <div class="cv__item">
+            <h3><span lang="en">Degree in Global Marketing Management</span><span lang="es">Título de Dirección de Marketing Global</span></h3>
+            <p class="cv__meta">EIG Granada (ESIC) · <span lang="en">2024–present</span><span lang="es">2024–actualidad</span></p>
+          </div>
+          <div class="cv__item">
+            <h3>Leaving Certificate<span lang="es"> (bachillerato irlandés)</span></h3>
+            <p class="cv__meta"><span lang="en">Ireland</span><span lang="es">Irlanda</span> · 2022–2024</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="cv-lang">
+          <h2 class="cv__h" id="cv-lang"><span lang="en">Languages</span><span lang="es">Idiomas</span></h2>
+          <div class="cv__item">
+            <h3><span lang="en">Spanish</span><span lang="es">Español</span></h3>
+            <p class="cv__meta"><span lang="en">Native</span><span lang="es">Nativo</span></p>
+          </div>
+          <div class="cv__item">
+            <h3><span lang="en">English</span><span lang="es">Inglés</span></h3>
+            <p class="cv__meta"><span lang="en">Bilingual · Cambridge C1 Advanced (eight years living in Ireland)</span><span lang="es">Bilingüe · Cambridge C1 Advanced (ocho años viviendo en Irlanda)</span></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="cv-skills">
+          <h2 class="cv__h" id="cv-skills"><span lang="en">Skills</span><span lang="es">Habilidades</span></h2>
+          <div class="cv__item">
+            <h3><span lang="en">Brand &amp; design</span><span lang="es">Marca y diseño</span></h3>
+            <p><span lang="en">Visual identity, brand books, logos, colour palettes, typography, mockups, Canva</span><span lang="es">Identidad visual, brand books, logos, paletas de color, tipografía, mockups, Canva</span></p>
+          </div>
+          <div class="cv__item">
+            <h3><span lang="en">Web &amp; AI</span><span lang="es">Web e IA</span></h3>
+            <p>HTML, CSS, JavaScript, Claude <span lang="en">and</span><span lang="es">y</span> Claude Code</p>
+          </div>
+          <div class="cv__item">
+            <h3><span lang="en">Video</span><span lang="es">Vídeo</span></h3>
+            <p><span lang="en">Filming and editing</span><span lang="es">Grabación y montaje</span></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA: experiencia y proyectos -->
+      <div class="cv__main">
+        <section aria-labelledby="cv-exp">
+          <h2 class="cv__h" id="cv-exp"><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
+          <div class="cv__item">
+            <h3><span lang="en">Private English tutor</span><span lang="es">Profesora particular de inglés</span> <span class="cv__date"><span lang="en">2026–present</span><span lang="es">2026–actualidad</span></span></h3>
+            <p lang="en">Classes for two children (aged 9 and 11), 2 hours a week, including lesson planning and materials in Canva.</p>
+            <p lang="es">Clases para dos niños de 9 y 11 años, 2 horas a la semana, con planificación de las clases y materiales en Canva.</p>
+          </div>
+          <div class="cv__item">
+            <h3><span lang="en">Brand design</span><span lang="es">Diseño de marca</span> <span class="cv__date">2026</span></h3>
+            <p lang="en">2 personal brand books for real people: <b>Phydelta</b> (brand book, logo files, applications and CV) and <b>Inés Macías</b> (identity, logo system, brand book and applications). Bilingual, built with Claude Code.</p>
+            <p lang="es">2 brand books de marca personal para personas reales: <b>Phydelta</b> (brand book, archivos del logo, aplicaciones y CV) e <b>Inés Macías</b> (identidad, sistema de logo, brand book y aplicaciones). Bilingües, hechos con Claude Code.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="cv-proj">
+          <h2 class="cv__h" id="cv-proj"><span lang="en">Projects</span><span lang="es">Proyectos</span></h2>
+          <div class="cv__item">
+            <h3>Late Batch Bakery <span class="cv__date">2026 · <span lang="en">solo</span><span lang="es">individual</span></span></h3>
+            <p lang="en">Brand and online shop in HTML, CSS and JavaScript, planned with Claude and built with Claude Code. Live on GitHub Pages.</p>
+            <p lang="es">Marca y tienda online en HTML, CSS y JavaScript, planificada con Claude y construida con Claude Code. Publicada en GitHub Pages.</p>
+          </div>
+          <div class="cv__item">
+            <h3>Botánica Curada <span class="cv__date">2026 · <span lang="en">team of 5</span><span lang="es">equipo de 5</span></span></h3>
+            <p lang="en">Plant-based brand for a class case study on Cárnicas Zurita: positioning, naming, packaging and launch plan. My part: look and feel, report design, organisation.</p>
+            <p lang="es">Marca vegetal para un caso práctico sobre Cárnicas Zurita: posicionamiento, naming, packaging y plan de lanzamiento. Mi parte: estética, diseño del informe y organización.</p>
+          </div>
+          <div class="cv__item">
+            <h3>Madres Sin Límites <span class="cv__date">2026 · <span lang="en">team of 6</span><span lang="es">equipo de 6</span></span></h3>
+            <p lang="en">Social action: a filmed talk with eight mothers of children with disabilities. My part: filming, editing the 16-minute video, music, organisation.</p>
+            <p lang="es">Acción social: una charla grabada con ocho madres de hijos e hijas con discapacidad. Mi parte: grabación, montaje del vídeo de 16 minutos, música y organización.</p>
+          </div>
+          <div class="cv__item">
+            <h3>Berillela <span class="cv__date">2025 · <span lang="en">team of 5</span><span lang="es">equipo de 5</span></span></h3>
+            <p lang="en">Matcha skincare brand, from business idea to a communication plan with a €35,000 budget, including designing the research (focus group and survey). My part: logo, brand colours, target audience profile, organisation.</p>
+            <p lang="es">Marca de cosmética con matcha, de la idea de negocio al plan de comunicación con 35.000 € de presupuesto, incluido el diseño de la investigación (focus group y encuesta). Mi parte: logo, colores de marca, perfil del público y organización.</p>
+          </div>
+          <div class="cv__item">
+            <h3><span lang="en">Music marketing in fashion</span><span lang="es">Marketing musical y moda</span> <span class="cv__date">2024–25 · <span lang="en">with a classmate</span><span lang="es">en pareja</span></span></h3>
+            <p lang="en">Research paper on how music marketing shapes fashion trends, with a mixed-methods study design (a planned 200-person survey and 10 interviews with industry professionals). My part: literature review and methodology.</p>
+            <p lang="es">Trabajo de investigación sobre cómo el marketing musical influye en las tendencias de moda, con un diseño de estudio mixto (una encuesta prevista a 200 personas y 10 entrevistas a profesionales). Mi parte: revisión de literatura y metodología.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="cv__foot">
+      <span><span lang="en">Portfolio: the magazine</span><span lang="es">Portfolio: la revista</span> <b>Consider This</b> · nataliamacias.com</span>
+      <img class="logo cv__logo" src="../assets/logo/logo_by-nat_black.svg" alt="by nat">
+    </footer>
+  </main>
+
+  <script>
+    /* EN | ES y "Descargar PDF" (abre la ventana de imprimir: "Guardar como PDF") */
+    (function () {
+      var root = document.documentElement;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+      function apply(lang, save) {
+        root.lang = lang; root.dataset.lang = lang;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
+        document.title = (lang === 'es' ? 'CV · ' : 'CV · ') + 'Natalia Martín Macías · by nat';
+        if (save) { try { localStorage.setItem('consider-this-lang', lang); } catch (e) {} }
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setLang, true); }); });
+      apply(root.dataset.lang || 'en', false);
+      document.querySelector('[data-print]').addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>

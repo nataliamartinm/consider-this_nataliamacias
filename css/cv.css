@@ -1,0 +1,174 @@
+/* =========================================================
+   CV · la hoja A4 imprimible (site/cv/).
+   En pantalla: una hoja blanca sobre gris frío. Al imprimir
+   ("Descargar PDF" → Guardar como PDF): la misma hoja, A4, una página.
+   La hoja mide EXACTAMENTE un A4 (210 × 297 mm), así lo que ves
+   en pantalla es lo que sale en el PDF.
+   ========================================================= */
+
+@page { size: A4; margin: 0; }
+
+.cv-page { background: var(--grey); padding: 72px 16px 48px; }
+
+/* ---------- Barra de pantalla (no se imprime) ---------- */
+.cv-tools {
+  position: fixed;
+  z-index: 10;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--white);
+  border-bottom: 1px solid var(--ink);
+}
+.cv-tools__back {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.cv-tools__back:hover { text-decoration: underline; }
+.cv-tools__right { display: flex; align-items: center; gap: 14px; }
+.cv-lang { display: flex; align-items: center; font-size: .6875rem; font-weight: 600; letter-spacing: .18em; color: var(--grey-mid); }
+.cv-lang button {
+  min-width: 34px; min-height: 32px;
+  border: 0; background: none; cursor: pointer;
+  font: inherit; letter-spacing: inherit; color: var(--grey-text);
+}
+.cv-lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.btn-pdf {                             /* botón rosa con texto negro (como los del CV en la revista) */
+  min-height: 36px;
+  padding: .7em 1.4em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-pdf:hover { background: var(--ink); color: var(--white); }
+
+/* ---------- La hoja ---------- */
+.cv {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 15mm 11mm;
+  overflow: hidden;                    /* lo que no cabe se ve enseguida en la comprobación */
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, .12), 0 18px 48px rgba(17, 17, 17, .14);
+  display: flex;
+  flex-direction: column;
+  font-size: 9.6pt;
+  line-height: 1.45;
+}
+/* Franja de color arriba: turquesa, naranja, rosa */
+.cv__stripe {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4mm;
+  background: linear-gradient(to right, var(--turquoise) 0 33.33%, var(--orange) 33.33% 66.66%, var(--pink) 66.66%);
+}
+
+/* Cabecera */
+.cv__name { margin: 0; font-size: 34pt; line-height: .95; letter-spacing: .005em; }
+.cv__line { margin: 2.2mm 0 0; font-size: 14pt; line-height: 1.2; }
+.cv__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+  margin: 3.6mm 0 0;
+  padding: 2.6mm 0 0;
+  border-top: 1.5px solid var(--ink);
+  list-style: none;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.cv__contact a { text-decoration: none; }
+.cv__contact a:hover { text-decoration: underline; }
+
+/* Títulos de sección: pequeños, en mayúsculas, con una línea */
+.cv__h {
+  margin: 0 0 2.4mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 1px solid var(--grey-mid);
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.cv__profile { margin-top: 5mm; }
+.cv__profile p { margin: 0; font-size: 10.4pt; line-height: 1.45; }
+
+/* Dos columnas: formación, idiomas, habilidades | experiencia, proyectos */
+.cv__cols {
+  display: grid;
+  grid-template-columns: 56mm minmax(0, 1fr);
+  gap: 9mm;
+  margin-top: 5mm;
+}
+.cv__side section + section,
+.cv__main section + section { margin-top: 4.6mm; }
+.cv__item + .cv__item { margin-top: 2.4mm; }
+.cv__item h3 { margin: 0; font-size: 9.6pt; font-weight: 700; line-height: 1.3; }
+.cv__item p { margin: .6mm 0 0; }
+.cv__meta { color: var(--grey-text); }
+.cv__date {
+  margin-left: 1.5mm;
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--grey-text);
+  white-space: nowrap;
+}
+
+/* Pie: el portfolio y la firma by nat */
+.cv__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8mm;
+  margin-top: auto;
+  padding-top: 4mm;
+  font-size: 7.6pt;
+  letter-spacing: .06em;
+  color: var(--grey-text);
+}
+.cv__foot b { color: var(--ink); }
+.cv__logo { width: 20mm; }
+
+/* ---------- Móvil: la hoja se adapta al ancho (se lee y se desliza) ---------- */
+@media screen and (max-width: 840px) {
+  .cv-page { padding: 64px 0 0; }
+  .cv { width: auto; height: auto; overflow: visible; padding: 28px 16px 24px; box-shadow: none; font-size: 15px; }
+  .cv__name { font-size: 40px; line-height: 1.08; }
+  .cv__line { font-size: 20px; }
+  .cv__contact { font-size: 12px; }
+  .cv__profile p { font-size: 16px; }
+  .cv__cols { grid-template-columns: 1fr; gap: 28px; }
+  .cv__h { font-size: 11px; }
+  .cv__item h3 { font-size: 15px; }
+  .cv__date { font-size: 11px; }
+  .cv__foot { margin-top: 32px; font-size: 11px; }
+  .cv-tools__back { font-size: 10px; letter-spacing: .12em; }
+}
+
+/* ---------- Al imprimir: solo la hoja, con sus colores ---------- */
+@media print {
+  .cv-page { background: none; padding: 0; }
+  .cv-tools { display: none; }
+  .cv { margin: 0; box-shadow: none; }
+  .cv, .cv * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cv a { color: inherit; }
+}

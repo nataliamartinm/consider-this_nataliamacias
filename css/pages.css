@@ -1,0 +1,1436 @@
+/* =========================================================
+   PAGES · el diseño de cada página.
+   Las medidas usan cqw / cqh: 1cqw = 1% del ANCHO de la página
+   y 1cqh = 1% de su ALTO. Así todo se adapta igual a una
+   página de ordenador, a una de móvil o a la portada a
+   pantalla completa.
+   Zonas reservadas: esquinas de abajo (las esquinas dobladas),
+   arriba a la izquierda ("CONTENTS") y arriba a la derecha (EN | ES).
+   ========================================================= */
+
+.js .page { container-type: size; }   /* cada página es la "medida" de su contenido */
+
+/* Margen de las páginas. Registrado como longitud para que se calcule UNA vez en la página
+   y todo lo de dentro use exactamente el mismo valor (así la foto a sangre llega justo al borde). */
+@property --pad { syntax: '<length>'; inherits: true; initial-value: 24px; }
+.page { --pad: clamp(20px, 6cqw, 72px); }
+
+/* Número de página pequeño (folio), abajo en el centro */
+.folio {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+
+/* Móvil: en las páginas que se deslizan, el folio va al final (no encima del texto) */
+.js .page[data-slot="single"] .folio {
+  position: static;
+  margin-top: 28px;
+  padding-bottom: 4px;
+}
+.js .page[data-slot="single"].feat-product .folio { padding: 0 var(--pad) 20px; }
+
+
+/* =========================================================
+   1 · PORTADA (estilo Vogue, solo tipografía y color):
+   cabecera enorme arriba, bloque turquesa en el centro con la
+   historia principal, cover lines a los lados y el logo abajo.
+   ========================================================= */
+.cover { background: var(--white); }
+
+/* CONSIDER THIS: ocupa todo el ancho (js/pages.js ajusta el tamaño) */
+.cover__masthead {
+  position: absolute;
+  z-index: 1;                      /* por DETRÁS del bloque: el bloque tapa un poco las letras */
+  top: 7.5cqh;
+  left: 3cqw;
+  right: 3cqw;
+  margin: 0;
+  font-size: 15cqw;                /* tamaño de reserva si no hay JavaScript */
+  line-height: .8;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+}
+.cover__fit { display: inline-block; }
+
+/* Hueco para la foto: vacío = no se ve. Con foto = grande en el centro,
+   por DELANTE de la cabecera (tapa un poco la parte de abajo de las letras) */
+.cover__photo {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: calc(7.5cqh + var(--fit, 15cqw) * .55);
+  bottom: 17cqh;
+  left: 50%;
+  width: 38cqw;
+  margin: 0;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background: var(--grey);
+}
+.cover__photo:has(img) { display: block; }
+.cover__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cover lines: 3 a cada lado, nombre pequeño + gancho en Playfair cursiva */
+.cover__lines {
+  position: absolute;
+  z-index: 3;
+  top: calc(7.5cqh + var(--fit, 15cqw) * .8 + 7cqh);
+  width: 27cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4.2cqh;
+}
+.cover__lines--left  { left: 3.5cqw; }
+.cover__lines--right { right: 3.5cqw; text-align: right; }
+/* Con foto, las columnas se estrechan para dejarle sitio */
+.cover:has(.cover__photo img) .cover__lines {
+  top: calc(7.5cqh + var(--fit, 15cqw) * .92);
+  width: 23cqw;
+  gap: 3.4cqh;
+}
+
+.cover__lines a { display: block; text-decoration: none; }
+.cover__name {
+  display: block;
+  margin-bottom: .55em;
+  font-size: clamp(.625rem, .8cqw, .78rem);
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.cover__hook {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.1cqw, 2.3rem);
+  line-height: 1.1;
+}
+.cover__lines a:hover .cover__hook {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+}
+
+/* Logo abajo, en el centro */
+.cover__logo {
+  position: absolute;
+  z-index: 4;
+  bottom: 3.5cqh;
+  left: 50%;
+  width: clamp(56px, 5.6cqw, 100px);
+  transform: translateX(-50%);
+}
+
+/* Portada en VERTICAL (móvil): cabecera en dos líneas y cover lines debajo */
+@container (orientation: portrait) {
+  .cover__masthead {
+    top: 9cqh;
+    left: 5cqw;
+    right: 5cqw;
+    line-height: .82;
+    text-align: left;
+  }
+  .cover__word { display: block; }
+  .cover__word + .cover__word { text-align: right; }
+
+  /* Sin foto: los 6 proyectos debajo de la cabecera, en dos columnas */
+  .cover__lines,
+  .cover:has(.cover__photo img) .cover__lines {
+    top: calc(9cqh + var(--fit, 22cqw) * 1.64 + 6cqh);
+    width: 42cqw;
+    gap: 3.2cqh;
+  }
+  .cover__lines--left  { left: 5cqw; }
+  .cover__lines--right { right: 5cqw; }
+  .cover__name { font-size: .625rem; }
+  .cover__hook { font-size: clamp(1rem, 4.6cqw, 1.35rem); }
+
+  /* Con foto: la foto a lo ancho y solo 2 cover lines debajo */
+  .cover__photo {
+    top: calc(9cqh + var(--fit, 22cqw) * 1.3);
+    bottom: 40cqh;
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+  .cover:has(.cover__photo img) .cover__lines { top: 63.5cqh; gap: 2cqh; }
+  .cover:has(.cover__photo img) .cover__lines li + li { display: none; }
+
+  .cover__logo { bottom: 3cqh; width: clamp(56px, 16cqw, 96px); }
+}
+/* Pantallas muy bajitas (móvil tumbado): solo la primera cover line de cada lado */
+@container (orientation: landscape) and (max-height: 560px) {
+  .cover__lines li + li { display: none; }
+}
+
+
+/* =========================================================
+   2 · ÍNDICE, página izquierda (Kinfolk: aire y calma)
+   ========================================================= */
+.intro { background: var(--white); }
+.intro__body { margin: auto 0; }
+.intro__profile {
+  max-width: 34ch;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7em;
+  color: var(--grey-text);
+}
+.intro__name { color: var(--ink); }
+
+
+/* =========================================================
+   3 · ÍNDICE, página derecha: la lista de contenidos
+   ========================================================= */
+.toc {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--pad) + 30px) var(--pad) 64px;
+  background: var(--white);
+}
+
+.toc__title {
+  margin: 0 0 2.6cqh;
+  font-size: min(13cqw, 9.5cqh);
+  line-height: .85;
+}
+
+.toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+.toc__list li { border-bottom: 1px solid var(--grey-mid); }
+
+.toc__item {
+  display: grid;
+  grid-template-columns: min(11cqw, 7.6cqh) 1fr auto;
+  align-items: center;
+  column-gap: 2.4cqw;
+  padding: 1.2cqh 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Números grandes en naranja (decorativos: el texto de al lado ya dice a dónde lleva) */
+.toc__num {
+  font-family: var(--font-display);
+  font-size: min(7.4cqw, 5.4cqh);
+  line-height: .9;
+  color: var(--orange);
+  transition: transform .25s;
+}
+.toc__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: min(5cqw, 2.8cqh);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.toc__hook {
+  display: block;
+  margin-top: .3em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-body);
+  line-height: 1.2;
+}
+.toc__page {
+  align-self: start;
+  padding-top: .35em;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.toc__item:hover .toc__name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .12em;
+}
+.toc__item:hover .toc__num { transform: translateX(4px); }
+
+/* Secciones (carta, lo que me encanta, contacto): sin número, más pequeñas */
+.toc__list--sections { margin-top: 2.6cqh; }
+.toc__list--sections .toc__item {
+  grid-template-columns: 1fr auto;
+  padding: 1cqh 0;
+}
+.toc__list--sections .toc__name { font-size: min(4cqw, 2.3cqh); }
+.toc__list--sections .toc__page { padding-top: .1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toc__num { transition: none; }
+}
+
+
+/* =========================================================
+   PROYECTOS (reportajes): 4 páginas cada uno. Las crea js/render.js
+   con los textos de js/content.js.
+   - feat--opener: apertura (titular, gancho, datos, entradilla con letra capital, primeras secciones)
+   - feat--text:   resto del artículo + foto ENTERA a sangre abajo (de borde a borde)
+   - feat-shots:   fotos enteras (sin recortar) con su pie
+   - feat-doc:     una foto entera y grande con su pie y texto debajo
+   El color de cada proyecto (data-accent) solo se usa en la letra capital.
+   Tamaños de letra: SIEMPRE las variables --fs-* de base.css (uno por tipo de texto).
+   ========================================================= */
+[data-accent="turquoise"] { --accent: var(--turquoise); }
+[data-accent="orange"]    { --accent: var(--orange); }
+[data-accent="pink"]      { --accent: var(--pink); }
+
+.feat {
+  display: flex;
+  flex-direction: column;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+
+/* ---------- Apertura: titular arriba; entradilla y artículo abajo ---------- */
+.feat--opener { justify-content: space-between; }   /* arriba el titular, abajo el texto: página llena */
+.feat__top .t-kicker { margin: 0 0 1.4cqh; }
+
+.feat__title {                       /* js/pages.js lo ajusta a todo el ancho */
+  margin: 0;
+  font-size: 18cqw;                  /* tamaño de reserva si no hay JavaScript */
+  line-height: .82;
+  white-space: nowrap;
+}
+.feat__fit { display: inline-block; }
+
+.feat__hook {
+  margin: 2cqh 0 0;
+  max-width: 16em;
+  font-size: var(--fs-serif);
+  line-height: 1.08;
+}
+
+/* Datos del proyecto, justo debajo del gancho */
+.feat__facts {
+  margin: 1.8cqh 0 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--grey-text);
+}
+.feat__facts p { margin: 0; }
+
+.feat__body { padding-top: 2.2cqh; }
+
+/* Entradilla (el texto aprobado) con letra capital GRANDE en el color del proyecto */
+.feat__lead {
+  margin: 0 0 2.2cqh;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.feat__lead { display: flow-root; }   /* la entradilla "contiene" la letra capital: el texto de abajo nunca la toca */
+.feat__lead::first-letter {
+  float: left;
+  margin: .06em .12em .06em 0;         /* misma separación al lado y abajo en todos los proyectos */
+  font-family: var(--font-display);
+  font-size: 10em;                   /* letra capital: igual en todos los proyectos */
+  line-height: .78;
+  color: var(--accent);
+}
+
+/* Letra capital en Playfair cursiva: para la «I» (en Anton parece solo una barra) */
+.cap-serif .feat__lead::first-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  line-height: .74;
+  margin-right: .2em;
+}
+
+/* El artículo en 2 columnas (1 en el móvil) */
+.feat__text {
+  column-count: 2;
+  column-gap: 5cqw;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.feat__text em { font-family: var(--font-serif); font-style: italic; }
+
+/* Página de texto sin foto: el contenido, centrado en la página */
+.feat--text.no-photo { justify-content: flex-start; }   /* centrado seguro: nunca se corta arriba */
+.feat--text.no-photo > :first-child { margin-top: auto; }
+.feat--text.no-photo > :last-child { margin-bottom: auto; }
+
+/* ---------- Collage (Late Batch): recortes sin fondo, un poco girados y superpuestos ----------
+   Va al final de la página de texto, de borde a borde y tocando el borde de abajo.
+   Su alto se adapta a la pantalla; los recortes se miden con el alto del collage (cqh). */
+.feat--text.has-collage { justify-content: flex-start; }
+.collage {
+  flex: 0 1 auto;                    /* tan grande como quepa (hasta el máximo), y se encoge si hace falta */
+  min-height: 0;
+  position: relative;
+  height: min(50cqw, 38cqh);
+  margin: auto calc(-1 * var(--pad)) -60px;   /* llega a los bordes y abajo del todo */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  container-type: size;
+}
+.collage__item {
+  position: relative;
+  display: block;
+  transform-origin: 50% 100%;
+}
+.collage__item img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 4px 6px rgba(17, 17, 17, .16)) drop-shadow(0 14px 18px rgba(17, 17, 17, .12));
+}
+/* Tamaños distintos, un poco girados, solapándose (los valores en cqh crecen con el collage) */
+.collage__item--1 { height: 100cqh; transform: translateY(3%) rotate(-5deg); z-index: 1; }
+.collage__item--2 { height: 82cqh; margin-left: -9cqh; transform: translateY(2%) rotate(4deg); z-index: 2; }
+.collage__item--3 { height: 92cqh; margin-left: -8cqh; transform: translateY(2%) rotate(-2deg); z-index: 3; }
+/* Un toque de cinta adhesiva rosa en la galleta (limpio, no recargado) */
+.collage__item--2::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: -6%;
+  width: 34%;
+  height: 7%;
+  background: rgba(234, 82, 111, .78);
+  transform: rotate(-24deg);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Debajo del artículo (página de texto): lista y documentos en 2 columnas */
+.feat__extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqw;
+  align-items: start;
+  margin-top: 3cqh;
+}
+.feat__extras h3 { margin: 0 0 .9em; }
+.feat__extras > :only-child { grid-column: 1 / -1; }   /* si solo hay un bloque, a todo el ancho */
+
+/* La línea del vídeo, como los documentos: nombre en cursiva + dato pequeño */
+.video-line h3 { margin: 0 0 .9em; }
+.video-line__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  margin: 0;
+  padding: .6em 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--grey-mid);
+}
+.video-line__row a,
+.video-line__soon {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-body);
+  text-decoration: none;
+}
+.video-line__row a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.video-line__soon { color: var(--grey-text); }
+.video-line__play { font-family: var(--font-body); font-style: normal; font-size: .8em; }
+.video-line__meta {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--grey-text);
+}
+@container (max-width: 480px) {
+  .feat__extras { grid-template-columns: 1fr; gap: 3cqh; }
+}
+
+/* Cita en la página de texto: centrada en el espacio entre el artículo y la foto */
+.feat .feat__quote { margin: auto 0; padding: 3cqh 0; }   /* más específica que .pullquote (que pone margin: 0) */
+.feat__quote ~ .feat__photo { margin-top: 0; }   /* con cita, la cita se centra en el hueco y la foto queda abajo */
+
+/* Foto ENTERA a sangre al final de la página de texto: de borde a borde y hasta abajo.
+   Se ve entera (tamaño natural); si no cabe, es el texto el que se hace un poco más pequeño. */
+.feat__photo {
+  flex: none;
+  margin: auto calc(-1 * var(--pad)) -60px;   /* anula los márgenes de la página: llega a los bordes */
+  padding-top: 2.6cqh;
+}
+.feat__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Foto única abajo: si en una pantalla bajita no cabe todo, la foto se adapta (siempre entera) */
+.feat__photo:not(.feat__photo--row):not(.feat__photo--top) { flex: 0 1 auto; min-height: 0; }
+.feat__photo:not(.feat__photo--row):not(.feat__photo--top) img { height: 100%; object-fit: contain; object-position: center bottom; }
+/* Foto ENTERA a sangre ARRIBA de la apertura (arriba, izquierda y derecha) */
+.feat--opener.has-top-photo { padding-top: 0; }
+.feat__photo--top {
+  margin: 0 calc(-1 * var(--pad)) 2cqh;
+  padding: 0;
+  flex: 0 1 auto;                    /* si en pantallas bajitas no cabe todo, ESTA foto se adapta… */
+  min-height: 0;
+}
+.feat__photo--top img { height: 100%; object-fit: contain; }   /* …y sigue viéndose entera */
+/* Foto de arriba con fondo liso (p. ej. la portada del brand book de Phydelta): la franja se rellena
+   con el MISMO color del fondo de la foto, así llega a los bordes sin recortar nada */
+.feat__photo--top.has-bg { background: var(--photo-bg); }
+/* Lo mismo para la foto de abajo: si se hace más pequeña, la franja sigue siendo de borde a borde */
+.feat__photo.has-bg:not(.feat__photo--top) { padding-top: 0; background: var(--photo-bg); }
+.feat__photo.has-bg:not(.feat__photo--top) img { object-position: center; }
+.feat--text > :has(+ .feat__photo.has-bg) { margin-bottom: 2.6cqh; }   /* aire entre el texto y la franja de color */
+/* Con foto arriba, el resto de la apertura un poco más junto (para que quepa todo) */
+.has-top-photo .feat__top .t-kicker { margin-bottom: 1cqh; }
+.has-top-photo .feat__hook { margin-top: 1.4cqh; }
+.has-top-photo .feat__facts { margin-top: 1.2cqh; }
+.has-top-photo .feat__body { padding-top: 1.6cqh; }
+
+/* Foto ENTRE el título y el texto (Madres): a sangre a los lados, entera */
+.feat--opener .feat__photo.feat__photo--mid {   /* de borde a borde; en pantallas bajitas se recorta un poco arriba y abajo */
+  margin: 2.4cqh calc(-1 * var(--pad)) 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 16cqh;
+  max-height: calc((100cqw + 2 * var(--pad)) * .427);    /* nunca más alta que la foto entera (1600 × 683) */
+}
+.feat--opener .feat__photo.feat__photo--mid img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.has-mid-photo .feat__body { padding-top: 2.4cqh; }
+
+/* Apertura sin foto y solo con la entradilla (Late Batch, Phydelta, Inés): todo junto y centrado */
+/* (centrado con márgenes automáticos: si en el móvil el texto es más largo que la pantalla, no se corta arriba) */
+.feat--opener.no-photo.is-compact { justify-content: flex-start; }
+.feat--opener.is-compact .feat__top { margin-top: auto; }
+.feat--opener.is-compact .feat__body { margin-bottom: auto; }
+.feat--opener.is-compact .feat__body { padding-top: 4cqh; }
+
+/* Título con el LOGO del proyecto (tal cual, sin recolorear) */
+.feat__title--logo { margin: 2cqh 0 1cqh; line-height: 0; white-space: normal; }
+.feat__logo { display: block; width: auto; height: 22cqh; max-width: 100%; object-fit: contain; object-position: left center; }
+@container (min-height: 850px) { .feat__logo { height: 30cqh; } }
+.feat__logo.feat__logo--big { width: 100%; height: auto; max-height: 44cqh; }   /* Phydelta: logo a todo el ancho */
+
+/* Título dentro de un bloque de color a sangre arriba (Inés: verde liquen, título en blanco) */
+.feat--opener.has-title-block { padding-top: 0; }
+.title-block { margin: 0 calc(-1 * var(--pad)) 1cqh; padding: calc(56px + 2cqh) var(--pad) 3.4cqh; }
+.title-block .t-kicker { color: #111113; }                 /* letra pequeña en basalto: contraste 5,6:1 */
+.title-block .feat__title { color: var(--white); }         /* blanco en letra enorme sobre liquen */
+
+/* Proyecto de UNA página (Late Batch): todo el texto + los enlaces */
+/* cabecera en fila: el logo a la izquierda, el gancho y los datos a su lado */
+.is-one-page .feat__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 5cqw;
+  align-items: end;
+}
+.is-one-page .feat__top > .t-kicker { grid-column: 1 / -1; }
+.is-one-page .feat__title--logo { grid-row: 2 / span 2; margin: 0; }
+.is-one-page .feat__logo { height: 15cqh; }
+.is-one-page .feat__hook { margin: 0; }
+.is-one-page .feat__facts { margin: 1cqh 0 0; align-self: start; }
+@container (max-width: 480px) {
+  .is-one-page .feat__top { display: block; }
+  .is-one-page .feat__hook { margin-top: 2cqh; }
+}
+.is-one-page .feat__extras { display: block; margin-top: 1.2em; break-inside: avoid; }   /* los enlaces, al final de la 2.ª columna */
+.is-one-page .feat__body { padding-top: 1.8cqh; }
+.js .page.is-one-page { overflow-y: auto; }   /* red de seguridad en pantallas bajitas: nunca se corta una línea */
+.is-one-page .feat__lead { margin-bottom: 1.6cqh; }
+.is-one-page .feat__lead::first-letter { font-size: 7.2em; }   /* entradilla corta (4 líneas): la capital mide lo mismo que el texto */
+.feat.is-dark .docs__list { border-top-color: var(--white); }
+.feat.is-dark .docs__list li { border-bottom-color: rgba(255, 255, 255, .3); }
+.feat.is-dark .docs__meta { color: rgba(255, 255, 255, .78); }
+.is-one-page .docs__list { display: flex; flex-wrap: wrap; gap: .1em 1.4em; padding-top: .5em; }
+.is-one-page .docs__list li { border: 0; }
+.is-one-page .docs__list a { padding: .2em 0; }
+.is-one-page .docs__meta {             /* página de una sola hoja: los datos solo para lectores de pantalla */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}   /* pantallas grandes: logo más grande, página llena */
+
+/* Apertura con el fondo de la marca (Late Batch: marrón oscuro) y texto claro */
+.feat.is-dark { background: var(--page-bg); color: var(--white); }
+.feat.is-dark .feat__facts { color: rgba(255, 255, 255, .78); }
+.feat.is-dark .folio { color: var(--white); }
+.feat.is-dark .feat__sub { color: var(--white); }
+
+.feat--text.big-quote .feat__quote { font-size: var(--fs-quote-xl); max-width: 14em; }
+
+/* Página de texto con hueco libre (pantallas grandes): el artículo baja un poco y el hueco se reparte */
+.feat--text.text-spread .feat__text { margin-top: auto; }
+
+/* Dos fotos una al lado de la otra (misma proporción), a sangre */
+.feat__photo--row { display: flex; gap: 3px; }
+.feat__photo--row img { flex: 1 1 0; min-width: 0; }
+
+/* Subtítulos del artículo: pequeños, en mayúsculas, al principio del párrafo (Kinfolk) */
+.feat__sub {
+  margin-right: .5em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.feat__text p { margin: 0 0 1.1em; }
+
+@container (max-width: 480px) {
+  .feat__text { column-count: 1; }
+}
+
+/* Móvil: si una página no cabe en la pantalla, se puede deslizar hacia abajo */
+.js .page[data-slot="single"].feat,
+.js .page[data-slot="single"].feat-shots { overflow-y: auto; }
+
+/* ---------- Páginas de fotos ENTERAS (sin recortar) ---------- */
+.feat-shots {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+.shot { margin: 0; }
+.shot img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--grey);
+}
+.shot__cap {
+  display: flex;
+  flex-direction: column;
+  gap: .45em;
+}
+.shot__cap .t-serif { font-size: var(--fs-body); }
+
+/* Campaña: las 3 diapositivas una debajo de otra, con el pie al lado */
+.feat-shots--campaign {
+  justify-content: center;
+  gap: 24px;
+  padding: 64px var(--pad) 64px;
+}
+.shot--side {
+  display: grid;
+  /* cqw/cqh = medidas de la página SIN sus márgenes. La foto: lo más ancha posible dejando
+     150 px para el pie, y lo bastante baja para que entren las 3 (con 2 huecos de 24 px) */
+  grid-template-columns: min(100cqw - 4cqw - 150px, (100cqh - 48px) / 3 * 16 / 9) 1fr;
+  column-gap: 4cqw;
+  align-items: end;
+}
+.shot--side img { width: 100%; }
+
+@container (max-width: 480px) {
+  .feat-shots--campaign { gap: 2.2cqh; }
+  .shot--side {
+    grid-template-columns: min(100%, (100cqh - 280px) / 3 * 16 / 9);
+    row-gap: 6px;
+  }
+  .shot--side .shot__cap { flex-direction: row; align-items: baseline; gap: .8em; }
+  .shot--side .shot__cap .t-serif { font-size: var(--fs-body); }
+}
+
+/* Producto: el packaging entero arriba y, debajo, ritual, cita y documentos */
+.shot--top img {
+  width: min(100%, (100cqh - 500px) * 16 / 9);
+  margin: 0 auto;
+}
+.feat-end {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 2.2cqh;
+  padding: 2.4cqh var(--pad) 56px;
+}
+.feat-end h3 { margin: 0 0 .9em; }
+
+.ritual__list {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+}
+
+/* Cita grande */
+.pullquote {
+  margin: 0;
+  max-width: 17em;
+  font-size: var(--fs-serif);
+  line-height: 1.08;
+}
+.pullquote p { margin: 0; }
+
+/* "Read the full documents": una lista editorial, no botones */
+.docs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.docs__list li { border-bottom: 1px solid var(--grey-mid); }
+.docs__list a {
+  position: relative;                /* el texto oculto para lectores de pantalla se queda dentro del enlace */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2em 1em;
+  padding: .6em 0;
+  text-decoration: none;
+}
+.docs__name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-body);
+}
+.docs__name::after {                 /* flecha: se abre fuera */
+  content: " ↗";
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: .75em;
+}
+.docs__meta {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--grey-text);
+}
+.docs__list a:hover .docs__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+
+/* ---------- Una foto ENTERA y grande (layout 'picture') ----------
+   La imagen ocupa todo el espacio que deja el texto de abajo, sin recortarse. */
+.feat-doc {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.4cqh;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+.feat-doc__page {
+  flex: 0 1 auto;                    /* foto + pie + texto van juntos, centrados en la página */
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;           /* la foto y su pie, juntos y centrados en el espacio libre */
+  gap: 1.2cqh;
+}
+.feat-doc__page img {
+  flex: 0 1 auto;                    /* tamaño natural, pero se encoge si no cabe… */
+  min-height: 0;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;               /* …y siempre se ve entera */
+}
+.feat-doc__page figcaption { text-align: center; }
+
+.feat-doc__text--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqw;
+  align-items: start;
+}
+.ritual__formats { font-style: normal; font-family: var(--font-body); font-weight: 600; font-size: .85em; letter-spacing: .02em; }
+
+@container (max-width: 480px) {
+  .feat-doc__page,
+  .feat-doc__page img { flex: none; }
+  .feat-doc__page img { height: auto; }
+  .feat-doc__text--split { grid-template-columns: 1fr; gap: 3cqh; }
+}
+.js .page[data-slot="single"].feat-doc { overflow-y: auto; }
+
+
+/* ---------- Página de producto (layout 'product'): foto A SANGRE arriba ----------
+   La foto toca arriba, izquierda y derecha (tamaño natural, entera). Debajo: la cita
+   y, en 2 columnas, la lista y los documentos. */
+.feat-product {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+.feat-product__img { flex: none; margin: 0; }
+.feat-product__img img { display: block; width: 100%; height: auto; }
+.feat-product__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.4cqh;
+  padding: 3cqh var(--pad) 56px;
+}
+.feat-product__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqw;
+  align-items: start;
+}
+.feat-product .ritual h3,
+.feat-product .docs h3 { margin: 0 0 .9em; }
+@container (max-width: 480px) {
+  .feat-product__cols { grid-template-columns: 1fr; gap: 3cqh; }
+}
+.js .page[data-slot="single"].feat-product { overflow-y: auto; }
+
+
+/* ---------- Una foto sola (layout 'full'): entera, de borde a borde ----------
+   Con background 'ink' la página es negra, como el fondo de la foto: así la foto
+   llega a los cuatro bordes sin recortarse. */
+.feat-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+}
+.feat-full--ink { background: #000; color: var(--white); }
+.feat-full__img { margin: 0; width: 100%; }
+.feat-full__img img { display: block; width: 100%; height: auto; max-height: 100cqh; object-fit: contain; }
+
+
+/* ---------- Layout "stack": bloques uno debajo de otro ----------
+   - .is-bleed: la foto/vídeo va de borde a borde (sin márgenes a los lados)
+   - .is-fill:  la foto ocupa el espacio que queda, siempre ENTERA (contain)
+   - is-top-bleed / is-bottom-bleed: el primer/último bloque toca el borde de arriba/abajo */
+.feat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqh;
+  padding: 64px 0 56px;
+  background: var(--white);
+}
+.feat-stack.is-top-bleed { padding-top: 0; }
+.feat-stack:not(.is-top-bleed):not(.is-bottom-bleed) { justify-content: center; }   /* página solo de texto: centrada */
+.feat-stack.is-bottom-bleed { padding-bottom: 0; }
+.feat-stack.is-bottom-bleed > :last-child { margin-top: auto; }   /* la última foto, pegada al borde de abajo */
+/* …y si en una pantalla bajita no cabe todo, esa foto se adapta (siempre entera) */
+.feat-stack.is-bottom-bleed > .stack__img.is-bleed:last-child { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.feat-stack.is-bottom-bleed > .stack__img.is-bleed:last-child img { flex: 1 1 auto; min-height: 0; height: 100%; object-fit: contain; object-position: center bottom; }
+
+.stack__img,
+.stack__video { margin: 0; padding: 0 var(--pad); flex: none; }
+.stack__img.is-bleed,
+.stack__video.is-bleed { padding: 0; }
+.stack__img img { display: block; width: 100%; height: auto; }
+
+/* Foto que llena el espacio libre: siempre entera */
+.stack__img.is-fill {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1cqh;
+}
+.stack__img.is-fill img {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* Pies de foto (el tamaño pequeño de siempre) */
+.stack__cap { padding: 1.1cqh var(--pad) 0; }
+.stack__img.is-fill .stack__cap { padding-top: 0; text-align: center; }
+.stack__img.is-bleed .stack__cap:first-child { padding: 0 var(--pad) 1.1cqh; }
+
+.stack__pad { padding: 0 var(--pad); flex: none; }
+
+/* Vídeo: pantalla 16:9 negra; la imagen se ve ENTERA dentro (como en un reproductor) */
+.stack__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+.stack__screen img { width: 100%; height: 100%; object-fit: contain; }
+.stack__screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.stack__soon,
+.stack__play {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  padding: 8px 12px 7px;
+  background: var(--white);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.stack__play {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.stack__play-icon {                 /* triángulo de "play" dibujado con CSS */
+  width: 0;
+  height: 0;
+  border-left: 9px solid currentColor;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.stack__play:hover { background: var(--ink); color: var(--white); }
+
+.js .page[data-slot="single"].feat-stack { overflow-y: auto; }
+
+
+/* =========================================================
+   CARTA DE LA EDITORA (pág. 4): turquesa (turquesa = fondo de la carta, aprobado)
+   ========================================================= */
+.letter {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px var(--pad) 60px;
+  background: var(--turquoise);
+  color: var(--ink);                 /* negro sobre turquesa: contraste 10:1 */
+}
+.letter__kicker { margin: 0; }
+.letter__photo {                     /* hueco para una foto de Natalia (más adelante) */
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 3cqh 0;
+}
+.letter__photo img { width: 100%; height: 100%; object-fit: contain; object-position: left top; }
+.letter__photo + .letter__body { margin-top: 0; }
+.letter__body { margin: auto 0; max-width: 30em; font-size: var(--fs-body); line-height: 1.6; }
+.letter__greeting {
+  margin: 0 0 .5em;
+  font-size: clamp(40px, 8cqh, 92px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.letter__body p { margin: 0 0 1em; }
+.letter__sign {                       /* firma by nat: abajo a la derecha, grande (el logo tal cual) */
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(52px + 1cqh);
+  width: clamp(120px, 24cqw, 220px);
+  margin: 0;
+}
+@container (max-width: 480px) {
+  .letter__sign { position: static; display: block; width: 140px; margin: 1.6em 0 0 auto; }
+}
+.js .page[data-slot="single"].letter { overflow-y: auto; }
+
+
+/* =========================================================
+   THE WORK (pág. 5): introducción a los proyectos
+   ========================================================= */
+.work {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+.work__title {                       /* js/pages.js lo ajusta a todo el ancho */
+  margin: 0;
+  font-size: 18cqw;
+  line-height: .82;
+  white-space: nowrap;
+}
+.work__word { display: block; }       /* THE / WORK, una palabra por línea */
+.work__text {
+  max-width: 26em;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   CITA A PÁGINA COMPLETA (pág. 29), como la de la pág. 2
+   ========================================================= */
+.interlude .t-kicker { margin: 0; }
+.statement .statement__quote { margin: auto 0; }   /* la frase, centrada en el alto de la página */
+
+/* PÁGINAS-FRASE (pág. 2 y la cita a página completa): como una página de declaración de revista.
+   La frase en Playfair cursiva grande + el final ENORME en Anton rosa, a todo el ancho */
+.statement {
+  display: flex;
+  flex-direction: column;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+.statement__quote { margin: 0; }
+.statement__lead {
+  margin: 0;
+  max-width: 12em;
+  font-size: clamp(32px, 7.4cqh, 92px);   /* grande: la frase llena la página */
+  line-height: 1.05;
+}
+.statement__big {                     /* js/pages.js lo ajusta a todo el ancho */
+  margin: .22em 0 0;
+  color: var(--pink);                 /* rosa en letra enorme: buen contraste */
+  font-size: 16cqw;
+  line-height: .86;
+  white-space: nowrap;
+}
+.accent-pink { color: var(--pink); }   /* rosa solo en letra grande: buen contraste */
+
+
+/* Páginas-frase a todo color */
+.statement--pink { background: var(--pink); }               /* pág. 2: rosa, frase en negro y CONSIDER THIS en blanco */
+.statement--pink .statement__lead,
+.statement--pink .intro__profile,
+.statement--pink .intro__name { color: var(--ink); }
+.statement--pink .statement__big { color: var(--white); }   /* blanco sobre rosa: solo en letra enorme (3,6:1) */
+.statement--orange { background: var(--orange); }           /* cita: naranja, todo en negro… */
+.statement--orange .statement__big { color: var(--ink); }
+.statement__block {                                         /* …y "never empty." en un bloque negro con letra naranja */
+  display: inline-block;
+  margin-top: .06em;
+  padding: .02em .08em .04em;
+  background: var(--ink);
+  color: var(--orange);
+}
+
+/* =========================================================
+   COLOFÓN (pág. 31): como la página de créditos de una revista
+   ========================================================= */
+.colophon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+.colophon__title {
+  margin: 0;
+  font-size: min(13cqw, 9.5cqh);       /* como "Contents" */
+  line-height: .85;
+}
+.colophon__subtitle { margin: 1.4cqh 0 3.4cqh; font-size: var(--fs-serif); }
+.colophon__list { margin: 0; border-top: 1.5px solid var(--ink); }
+.colophon__row {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 1em;
+  padding: .75em 0;
+  border-bottom: 1px solid var(--grey-mid);
+}
+.colophon__row dt {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding-top: .2em;
+}
+.colophon__row dd { margin: 0; font-size: var(--fs-body); line-height: 1.45; }
+.colophon__row:last-child dd { font-family: var(--font-serif); font-style: italic; }
+@container (max-width: 480px) {
+  .colophon__row { grid-template-columns: 1fr; gap: .2em; }
+}
+.js .page[data-slot="single"].colophon { overflow-y: auto; }
+
+
+/* =========================================================
+   WHAT I'M LOVING (pág. 20): moodboard
+   Fotos como recortes pegados con cinta: un poco giradas y superpuestas.
+   El giro y el color de la cinta van rotando (mood--1 … mood--4).
+   ========================================================= */
+.loving {
+  display: flex;
+  flex-direction: column;
+  padding: 64px var(--pad) 60px;
+  background: var(--white);
+}
+.loving__title {                      /* js/pages.js lo ajusta a todo el ancho */
+  margin: 0;
+  font-size: 13cqw;
+  line-height: .85;
+  white-space: nowrap;
+}
+.moodboard {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 5cqh 5cqw;
+  margin: 0;
+  padding: 5cqh 3cqw 2cqh;
+  list-style: none;
+}
+.mood {
+  --tape: var(--turquoise);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 4% 4% 0;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, .12), 0 12px 28px rgba(17, 17, 17, .16);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+/* Cinta adhesiva arriba (de color) */
+.mood::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 50%;
+  width: 36%;
+  height: 18px;
+  background: var(--tape);
+  opacity: .9;
+  transform: translateX(-50%) rotate(-3deg);
+}
+.mood--1 { --tape: var(--turquoise); z-index: 2; transform: rotate(-3deg) translate(2%, 0); }
+.mood--2 { --tape: var(--orange);    z-index: 1; transform: rotate(2.5deg) translate(-1%, 5%); }
+.mood--3 { --tape: var(--pink);      z-index: 3; transform: rotate(2deg) translate(2%, 0); }
+.mood--4 { --tape: var(--turquoise); z-index: 2; transform: rotate(-2deg) translate(-1%, 4%); }
+.mood:hover,
+.mood:focus-within {
+  z-index: 5;
+  transform: rotate(0) scale(1.03);
+  box-shadow: 0 2px 4px rgba(17, 17, 17, .14), 0 18px 36px rgba(17, 17, 17, .2);
+}
+.mood__pic {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--grey);
+}
+.mood__pic img { width: 100%; height: 100%; object-fit: cover; }
+/* Hueco provisional (sin foto todavía): gris frío con rayas finas */
+.mood__pic.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, var(--grey) 0 9px, #e3e6e9 9px 18px);
+}
+.mood__soon {
+  padding: .45em .9em;
+  background: var(--white);
+  color: var(--grey-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.mood__cap { padding: .75em .1em 1em; }
+.mood__brand {
+  margin: 0;
+  font-size: clamp(20px, 3.4cqh, 36px);
+  font-weight: 400;
+  line-height: .95;
+}
+.mood__line {
+  margin: .3em 0 .5em;
+  font-size: var(--fs-body);
+  line-height: 1.25;
+}
+.mood__link {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.mood__link:hover { border-bottom-width: 2px; }
+@media (prefers-reduced-motion: reduce) { .mood { transition: none; } }
+/* Móvil / página estrecha: una foto debajo de otra (la página se desliza) */
+@container (max-width: 480px) {
+  .moodboard { flex: none; grid-template-columns: 1fr; grid-auto-rows: auto; gap: 6cqh; padding: 5cqh 4cqw 2cqh; }
+  .mood { min-height: auto; }
+  .mood__pic { flex: none; aspect-ratio: 4 / 3; }
+}
+.js .page[data-slot="single"].loving { overflow-y: auto; }
+/* Doble página: el título partido entre las dos páginas, enorme */
+.loving__title { font-size: 20cqw; }
+.loving--right .moodboard { padding-top: 5cqh; }
+
+
+/* =========================================================
+   CONTRAPORTADA (última página): negra, contacto + CV
+   ========================================================= */
+.back {
+  display: flex;
+  flex-direction: column;
+  padding: 7cqh var(--pad) 4cqh;
+  background: var(--ink);
+  color: var(--white);
+}
+.back__title {                        /* js/pages.js lo ajusta a todo el ancho, como la cabecera de la portada */
+  margin: 0;
+  font-size: 20cqw;
+  line-height: .8;
+  white-space: nowrap;
+  color: var(--white);
+}
+.back__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3cqh;
+  margin: auto 0;
+  padding: 4cqh 0;
+}
+.back__email {
+  color: var(--white);
+  font-size: var(--fs-quote-xl);
+  line-height: 1.15;
+  text-decoration: none;
+  border-bottom: 2px solid var(--pink);
+  overflow-wrap: anywhere;
+}
+.back__email:hover { color: var(--pink); }          /* rosa en letra grande sobre negro: buen contraste */
+.back__links { display: flex; gap: 2em; margin: 0; padding: 0; list-style: none; }
+.back__links a {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+}
+.back__links a:hover { border-bottom-color: var(--white); }
+.back__cv { display: flex; flex-wrap: wrap; gap: 14px; margin: 1cqh 0 0; padding: 0; list-style: none; }
+.btn-cv {                             /* botón rosa con texto NEGRO (el blanco no llega al contraste) */
+  display: inline-block;
+  padding: 1em 1.8em;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.btn-cv:hover { background: var(--white); }
+.back__logo { align-self: center; width: clamp(120px, 12cqw, 200px); }   /* firma by nat, grande */
+
+
+/* =========================================================
+   MARCADORES DE PRUEBA (páginas 4–32): se sustituyen en los pasos 4 y 5
+   ========================================================= */
+.ph {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 100%;
+  padding: 32px 24px;
+  text-align: center;
+}
+.ph__num {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: 1;
+  color: var(--grey-mid);
+}
+.ph h1, .ph h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; text-transform: uppercase; letter-spacing: .01em; }
+.ph p { margin: 0; color: var(--grey-text); }
+
+.page--back       { background: var(--ink) !important; color: var(--white); }
+.page--back .ph p { color: var(--white); }
+.page--back .ph__num { color: var(--white); }
+
+
+/* Logos (marcadores): firma de la carta y contraportada */
+.ph-logo--sign { width: 96px; margin-top: 16px; }
+.ph-logo--back { width: 120px; margin-top: 24px; }
+
+
+/* =========================================================
+   PRÓXIMO PROYECTO (pág. 18): brand·it club, "coming soon"
+   Fondo tinta, título en Anton a todo el ancho, logo tal cual,
+   y una barra de carga a rayas (turquesa/naranja/rosa) que se
+   llena hasta el 72 % al llegar a la página. Nati se asoma por
+   encima de la barra, en el borde de lo que ya se ha llenado.
+   ========================================================= */
+@property --n { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+.next {
+  --n: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 64px var(--pad) 60px;
+  background: var(--ink);
+  color: var(--white);
+}
+.next__kicker { margin: 0 0 1.4cqh; }
+.next__title { margin: 0; line-height: .86; white-space: nowrap; color: var(--white); }
+.next__tagline { margin: 1.2cqh 0 0; font-size: var(--fs-serif); color: var(--turquoise); }
+.next__body {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 4cqw;
+  align-items: center;
+  margin: auto 0;                         /* centrado en el espacio libre, sin huecos raros */
+  padding: 3cqh 0;
+}
+.next__logo { margin: 0; }
+.next__logo img { width: 100%; max-height: 38cqh; object-fit: contain; }
+.next__text p { margin: 0 0 .9em; font-size: var(--fs-body); line-height: 1.55; }
+.next__text .next__facts,
+.next__handle {
+  font-size: var(--fs-small) !important;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1.6 !important;
+}
+.next__handle { margin: 0 !important; color: var(--white); }
+.next__handle a { color: inherit; }
+
+/* La barra, abajo del todo; encima queda sitio para que Nati se asome */
+.next__loading { flex: none; }
+.next__track { position: relative; padding-top: 19cqh; }
+.next__bar {
+  position: relative;
+  z-index: 2;
+  height: clamp(22px, 4.4cqh, 40px);
+  border: 2px solid var(--white);
+  background: #1d1d1d;
+  overflow: hidden;
+}
+.next__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--n) * 1%);
+  background: repeating-linear-gradient(-45deg,
+    var(--turquoise) 0 14px, var(--orange) 14px 28px, var(--pink) 28px 42px);
+  background-size: 59.4px 59.4px;          /* 42px * √2: las rayas encajan al moverse */
+}
+/* Nati: asomada por detrás de la barra, en el borde de lo que ya se ha llenado */
+.next__peek {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(clamp(22px, 4.4cqh, 40px) * .5);
+  left: calc(var(--n) * 1%);
+  width: 21cqh;
+  height: 21cqh;                          /* solo se ve de la cabeza al pecho: el resto, detrás de la barra */
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+.next__peek img { width: 100%; height: auto; }      /* la imagen entera, tal cual: solo se ve la parte de arriba */
+.next__label {
+  display: flex;
+  gap: .2em;
+  margin: 1.2cqh 0 0;
+  color: var(--white);
+}
+.next__pct { margin-left: auto; }
+.next__pct::after { content: counter(pct) "%"; counter-reset: pct var(--n); }
+
+/* Al llegar a la página (el motor le pone data-slot), la barra se llena */
+.js .next[data-slot],
+html[data-view="scroll"] .next { animation: next-load 2.6s cubic-bezier(.2, .7, .2, 1) .3s both; }
+.no-js .next, .next.is-loaded { --n: var(--load); }
+@keyframes next-load { from { --n: 0; } to { --n: var(--load); } }
+.next__fill { animation: next-stripes 1.2s linear infinite; }
+@keyframes next-stripes { to { background-position: 59.4px 0; } }
+.next__cursor { animation: next-blink 1s steps(1) infinite; }
+@keyframes next-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .next[data-slot], html[data-view="scroll"] .next { animation: none; --n: var(--load); }
+  .next__fill, .next__cursor { animation: none; }
+}
+.next .folio { color: var(--white); }
+
+/* Página estrecha (móvil): todo en una columna; la página se desliza */
+@container (max-width: 480px) {
+  .next__body { grid-template-columns: 1fr; gap: 3cqh; }
+  .next__logo img { max-width: 60cqw; margin: 0 auto; }
+  .next__track { padding-top: 140px; }
+  .next__peek { width: 150px; height: 150px; }
+}
+.js .page[data-slot="single"].next { overflow-y: auto; }
+
+/* What I'm loving en UNA página: título a todo el ancho */
+/* 2×2: las 4 tarjetas iguales (foto, marca + crédito, texto), a la misma altura y con las fotos a la misma
+   proporción. En pantallas bajitas el título va más pequeño, al lado de los botones, y deja sitio a las tarjetas. */
+.loving--single { --ratio: 2.45; --in: 18px; padding: 52px calc(var(--pad) * .7) 60px; }
+.loving--single .moodboard { grid-template-rows: 1fr 1fr; gap: 34px 30px; padding: 34px 0 10px; }
+.loving--single .mood { padding: var(--in) var(--in) calc(var(--in) * .8); }
+.loving--single .mood--1 { transform: rotate(-.6deg); }
+.loving--single .mood--2 { transform: rotate(.5deg); }
+.loving--single .mood--3 { transform: rotate(.5deg); }
+.loving--single .mood--4 { transform: rotate(-.6deg); }
+.loving--single .mood:hover,
+.loving--single .mood:focus-within { transform: none; }
+.loving--single .mood__pic { position: relative; flex: none; aspect-ratio: auto; overflow: visible; background: none; }
+.loving--single .mood__pic img,
+.loving--single .mood__pic.is-empty { width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; object-position: var(--crop); }
+/* El crédito, pequeño, a la derecha de la línea de la marca */
+.mood__credit {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--grey-text);
+}
+.loving--single .mood__cap { padding: 8px 0 0; }
+.loving--single .mood__brand { font-size: clamp(20px, 2.7vh, 30px); }
+.loving--single .mood__line { margin: .4em 0 0; font-size: var(--fs-body); line-height: 1.32; }
+.loving--single .mood__link { display: inline-block; margin-top: .5em; }
+@media (min-width: 900px) and (max-height: 1000px) {
+  .loving--single { --ratio: 2.45; --in: 16px; padding-top: 26px; padding-bottom: 54px; }
+  .loving--single .loving__title { max-width: calc(100% - 220px); }
+  .loving--single .moodboard { gap: 28px 24px; padding: 28px 0 6px; }
+}
+@media (min-width: 900px) and (max-height: 850px) {
+  .loving--single { --ratio: 2.5; --in: 14px; padding-left: calc(var(--pad) * .55); padding-right: calc(var(--pad) * .55); padding-top: 18px; padding-bottom: 61px; }
+  .loving--single .moodboard { gap: 24px 22px; padding: 20px 0 0; }
+  .loving--single .mood__cap { padding-top: 6px; }
+  .mood__credit { top: calc(100% + 11px); }
+  .loving--single .mood__line { margin-top: .25em; }
+}
+@media (max-width: 600px) {
+  .loving--single { --ratio: 1.78; padding: 64px var(--pad) 60px; }
+}
+@container (max-width: 480px) {
+  .loving--single .moodboard { grid-template-rows: none; gap: 40px; padding: 36px 0 8px; }
+  .loving--single .mood { padding-bottom: 22px; }
+  .loving--single .mood__line { line-height: 1.5; }
+  .loving--single .mood__brand { font-size: 26px; }
+  .mood__credit { top: calc(100% + 17px); font-size: 11px; }
+}

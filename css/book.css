@@ -1,0 +1,369 @@
+/* =========================================================
+   BOOK · la revista como objeto: pantalla completa, papel,
+   lomo, la hoja que se dobla y los controles.
+   Las posiciones y el doblez los calcula js/book.js.
+   Todo va dentro de ".js" para que, sin JavaScript,
+   las páginas simplemente se vean una debajo de otra.
+   ========================================================= */
+
+/* ---------- Sin JavaScript: lectura normal con scroll ---------- */
+.no-js .book { max-width: 720px; margin: 0 auto; }
+.no-js .page { min-height: 90vh; margin-bottom: 16px; }
+
+/* ---------- Papel: todas las páginas ---------- */
+.page {
+  position: relative;
+  background: var(--white);
+}
+/* Grano de papel muy fino, por encima de todo (fotos incluidas), sin bloquear clics */
+.page::before,
+.curl-blank::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background-image: var(--paper-grain);
+  background-size: 260px 260px;
+  mix-blend-mode: multiply;
+  opacity: .09;
+}
+
+/* ---------- Pantalla completa ---------- */
+.js[data-view="book"] body {
+  height: 100vh;
+  height: 100dvh;           /* altura real en el móvil (sin la barra del navegador) */
+  overflow: hidden;
+  background: var(--ink);   /* nunca se ve: las páginas cubren toda la pantalla */
+}
+
+.js .stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.js .book {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;      /* el dedo en horizontal = pasar página */
+}
+
+.js .page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  visibility: hidden;       /* escondida hasta que el JS le da un sitio */
+}
+.js .page[data-slot] { visibility: visible; }
+
+/* El reverso de la hoja que se dobla: el JS le da la posición exacta */
+.js .page[data-slot="curl"] {
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* Mientras arrastras una hoja no se selecciona texto */
+.is-dragging,
+.is-dragging * {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grabbing !important;
+}
+.js .book.can-grab { cursor: grab; }
+
+/* ---------- MÓVIL y pantallas verticales: una página ---------- */
+/* Lomo a la izquierda, como una revista abierta que solo enseña la página derecha */
+.js .page[data-slot="single"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  pointer-events: none;
+  background: linear-gradient(to right,
+    rgba(17, 17, 17, .30) 0,
+    rgba(17, 17, 17, .10) 1.6%,
+    rgba(255, 255, 255, .22) 4%,
+    rgba(255, 255, 255, 0) 8%);
+}
+
+/* ---------- ORDENADOR: doble página ---------- */
+@media (min-width: 900px) and (orientation: landscape) {
+
+  .js .page { width: 50%; }
+  .js .page[data-slot="left"]  { left: 0; }
+  .js .page[data-slot="right"] { left: 50%; }
+
+  /* Portada y contraportada: a pantalla completa (todo el ancho y todo el alto) */
+  .js .page[data-slot="full"] { left: 0; width: 100%; }
+
+  /* El pliegue del centro: sombra fuerte en el lomo, brillo donde el papel
+     se curva y una sombra muy leve hacia el borde exterior */
+  .js .page[data-slot="left"]::after,
+  .js .page[data-slot="right"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 41;
+    pointer-events: none;
+  }
+  .js .page[data-slot="left"]::after {
+    background:
+      linear-gradient(to left,
+        rgba(17, 17, 17, .46) 0,
+        rgba(17, 17, 17, .20) 1%,
+        rgba(17, 17, 17, .06) 2.6%,
+        rgba(255, 255, 255, .30) 5%,
+        rgba(255, 255, 255, 0) 9%),
+      linear-gradient(to left, rgba(17, 17, 17, 0) 70%, rgba(17, 17, 17, .05) 100%);
+  }
+  .js .page[data-slot="right"]::after {
+    background:
+      linear-gradient(to right,
+        rgba(17, 17, 17, .46) 0,
+        rgba(17, 17, 17, .20) 1%,
+        rgba(17, 17, 17, .06) 2.6%,
+        rgba(255, 255, 255, .30) 5%,
+        rgba(255, 255, 255, 0) 9%),
+      linear-gradient(to right, rgba(17, 17, 17, 0) 70%, rgba(17, 17, 17, .05) 100%);
+  }
+
+  /* Revista cerrada: el lomo es solo un doblez fino en el borde
+     (a la izquierda en la portada, a la derecha en la contraportada) */
+  .js .page[data-slot="full"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 41;
+    pointer-events: none;
+    background: linear-gradient(to right,
+      rgba(17, 17, 17, .30) 0,
+      rgba(17, 17, 17, .08) .5%,
+      rgba(255, 255, 255, .24) 1.2%,
+      rgba(255, 255, 255, 0) 3%);
+  }
+  .js .page--back[data-slot="full"]::after {
+    background: linear-gradient(to left,
+      rgba(17, 17, 17, .30) 0,
+      rgba(17, 17, 17, .08) .5%,
+      rgba(255, 255, 255, .24) 1.2%,
+      rgba(255, 255, 255, 0) 3%);
+  }
+}
+
+/* ---------- Capas de la hoja que se dobla ---------- */
+.curl-layer,
+.curl-blank {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.curl-layer { width: 100%; height: 100%; }
+.book.is-curling .curl-layer,
+.book.is-curling .curl-blank.is-on { display: block; }
+
+.curl-under { z-index: 3; }                 /* sombra que la hoja proyecta abajo */
+.curl-drop {                                /* sombra del borde de la solapa */
+  z-index: 4;
+  filter: drop-shadow(0 0 12px rgba(17, 17, 17, .32));
+}
+.curl-drop__shape {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+}
+.curl-blank {                               /* reverso en blanco (móvil) */
+  z-index: 5;
+  background: var(--white);
+  transform-origin: 0 0;
+}
+.curl-over { z-index: 6; }                  /* luz y sombra sobre la curva */
+
+.curl-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.curl-strip--under {
+  background: linear-gradient(to top,
+    rgba(17, 17, 17, .45) 0,
+    rgba(17, 17, 17, .14) 40%,
+    rgba(17, 17, 17, 0) 100%);
+}
+.curl-strip--over {
+  background: linear-gradient(to bottom,
+    rgba(17, 17, 17, .24) 0,
+    rgba(17, 17, 17, .06) 5%,
+    rgba(255, 255, 255, .50) 20%,
+    rgba(255, 255, 255, .14) 45%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(17, 17, 17, .10) 100%);
+}
+
+/* ---------- Navegación discreta (encima de las páginas) ----------
+   Etiquetas pequeñas como impresas: fondo blanco, texto negro,
+   esquinas rectas. Se leen sobre fotos, turquesa o negro. */
+.no-js .nav { display: none; }
+
+.nav__contents,
+.corner {
+  position: fixed;
+  z-index: 60;
+}
+.nav__contents[hidden],
+.corner[hidden] { display: none; }
+
+/* "Contents" arriba a la izquierda (arriba a la derecha irá EN | ES) */
+.nav__contents {
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px 6px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+}
+.nav__contents:hover { background: var(--ink); color: var(--white); }
+
+/* ---------- Esquinas dobladas (abajo, en los bordes exteriores) ----------
+   Son botones de verdad (se pueden usar con teclado), pero solo se ve
+   la esquina de la hoja un poco doblada: el triángulo de abajo es lo que
+   asoma debajo y el de arriba es el reverso del papel. */
+.corner {
+  bottom: 0;
+  width: 56px;                /* zona cómoda para el dedo y el ratón */
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: grab;
+}
+.corner--prev { left: 0; }
+.corner--next { right: 0; }
+
+.corner__ear {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 3px rgba(17, 17, 17, .30));
+  transition: transform .25s cubic-bezier(.645, .045, .355, 1), opacity .15s;
+}
+.corner--next .corner__ear {
+  right: 0;
+  transform-origin: 100% 100%;
+  background: linear-gradient(to top left,
+    #c9ced4 0, #c9ced4 50%,
+    #ffffff 50%, #f4f5f7 70%, #dde1e5 100%);
+}
+.corner--prev .corner__ear {
+  left: 0;
+  transform-origin: 0 100%;
+  background: linear-gradient(to top right,
+    #c9ced4 0, #c9ced4 50%,
+    #ffffff 50%, #f4f5f7 70%, #dde1e5 100%);
+}
+
+/* Ratón encima o foco del teclado: la esquina se levanta un poco más */
+.corner:hover .corner__ear,
+.corner:focus-visible .corner__ear { transform: scale(1.5); }
+.corner:focus-visible { outline: none; box-shadow: none; }
+.corner:focus-visible .corner__ear {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Cuando la hoja de verdad se está levantando, la esquina dibujada se esconde */
+.is-curling .corner__ear { opacity: 0; }
+
+/* PORTADA: esquina algo más grande que "respira" cada pocos segundos */
+.corner--next.is-cover .corner__ear {
+  width: 42px;
+  height: 42px;
+  animation: ear-breathe 4.5s ease-in-out infinite;
+}
+.corner--next.is-cover:hover .corner__ear,
+.corner--next.is-cover:focus-visible .corner__ear { animation: none; transform: scale(1.4); }
+
+@keyframes ear-breathe {
+  0%, 70%, 100% { transform: scale(1); }
+  80% { transform: scale(1.4); }
+  90% { transform: scale(1.1); }
+}
+
+/* MÓVIL: solo la esquina derecha (el lomo está a la izquierda); hacia atrás, deslizando */
+@media not all and (min-width: 900px) and (orientation: landscape) {
+  .corner--prev { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner--next.is-cover .corner__ear { animation: none; }
+  .corner__ear { transition: none; }
+}
+
+/* ---------- Botones SCROLL | BOOK y EN | ES (arriba a la derecha, en las dos vistas) ----------
+   Mismo estilo que "CONTENTS": etiquetas blancas impresas, esquinas rectas. */
+.toggles {
+  position: fixed;
+  z-index: 60;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+}
+.no-js .toggles { display: none; }
+.view-switch button { text-transform: uppercase; }
+.lang-switch {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1;
+}
+.lang-switch button {
+  min-width: 34px;
+  min-height: 28px;             /* con el fondo blanco alrededor, zona cómoda para el dedo */
+  padding: 7px 6px 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--grey-text);      /* el idioma que no está activo, en gris oscuro (buen contraste) */
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch__bar { color: var(--grey-mid); }
+
+/* "Contents" con la misma letra que el resto de etiquetas */
+.nav__contents { font-family: var(--font-body); }
+
+
+/* ---------- Una vista u otra ----------
+   BOOK: la revista (todo lo de arriba). SCROLL: js/scroll.js + css/scroll.css.
+   La que no se ve, no existe para el teclado ni para los lectores de pantalla (display: none). */
+.scroll { display: none; }
+.js[data-view="scroll"] .scroll { display: block; }
+.js[data-view="scroll"] .stage,
+.js[data-view="scroll"] .nav,
+.js[data-view="scroll"] [data-live] { display: none; }

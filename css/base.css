@@ -1,0 +1,178 @@
+/* =========================================================
+   BASE · colores, letras y reglas generales de toda la web
+   ========================================================= */
+
+/* ---------- Fuentes (archivos dentro de la web: site/fonts/) ----------
+   Licencia libre SIL Open Font License (ver site/fonts/OFL-*.txt) */
+@font-face {
+  font-family: 'Anton';
+  src: url('../fonts/anton-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display-latin-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Urbanist';
+  src: url('../fonts/urbanist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Urbanist no tiene letras griegas: SOLO para ellas (φ, Δ… de Phydelta)
+   se usa Manrope, que se le parece mucho. El resto del texto sigue en Urbanist. */
+@font-face {
+  font-family: 'Urbanist';
+  src: url('../fonts/manrope-greek.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+:root {
+  /* Colores by nat (NUNCA crema) */
+  --turquoise: #25ced1;
+  --orange: #ff8a5b;
+  --pink: #ea526f;
+  --ink: #111111;
+  --white: #ffffff;
+  --grey: #eef0f2;       /* gris frío de fondo */
+  --grey-mid: #c9ced4;   /* gris frío para líneas finas */
+  --grey-text: #5a6068;  /* gris oscuro para texto pequeño (contraste 6:1 sobre blanco) */
+
+  /* Fuentes: tres voces */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;        /* titulares enormes */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif; /* subtítulos y citas (cursiva) */
+  --font-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif; /* texto */
+
+  /* ESCALA DE TEXTO: UN tamaño por tipo de texto, igual en TODAS las páginas.
+     Solo cambia con el alto de la pantalla (algo más pequeño en un portátil
+     de 13", algo más grande en un monitor grande). */
+  --fs-body: clamp(13px, 1.62vh, 17px);       /* texto de lectura (artículos, carta, colofón…) */
+  --fs-lead: calc(var(--fs-body) * 1.2);      /* entradilla (el párrafo con letra capital) */
+  --fs-small: 11px;                           /* subtítulos, etiquetas, pies de foto, datos, folios */
+  --fs-serif: clamp(20px, 2.8vh, 31px);       /* ganchos y citas (Playfair cursiva) */
+  --fs-quote-xl: clamp(30px, 4.6vh, 52px);    /* citas a página completa (pág. 2 y la cita intermedia) */
+
+  /* Grano de papel (ruido fino dibujado con SVG, sin imágenes) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* REGLAS DE CONTRASTE (para que todo se lea bien):
+   - Texto pequeño: siempre negro sobre blanco/gris/turquesa/naranja/rosa,
+     o blanco sobre negro.
+   - Turquesa y naranja como color de TEXTO: solo en titulares muy grandes
+     o decorativos (sobre blanco no llegan al mínimo para texto normal).
+   - Rosa como texto: solo grande, o sobre negro.
+   - Botones rosas: texto negro, no blanco. */
+
+/* Móvil: tamaños fijos cómodos para leer (la página se puede deslizar) */
+@media (max-width: 600px) {
+  :root {
+    --fs-body: 15px;
+    --fs-serif: 22px;
+    --fs-quote-xl: 30px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--grey);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+/* ---------- Tipografía: clases para usar en las páginas ---------- */
+.t-display {                 /* Anton: titulares enormes */
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .88;
+  letter-spacing: .005em;
+}
+.t-serif {                   /* Playfair Display cursiva: subtítulos, ganchos, citas */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.t-kicker {                  /* Urbanist pequeña en mayúsculas: etiquetas y secciones */
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.t-body {                    /* Urbanist: texto de lectura */
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* Logo "by nat": se usa el SVG tal cual (nunca se recolorea ni se deforma) */
+.logo {
+  display: block;
+  height: auto;
+  aspect-ratio: 193.98 / 140.48;   /* proporción original del SVG */
+}
+
+/* ---------- Bilingüe ----------
+   Cada texto va dos veces: <span lang="en">…</span><span lang="es">…</span>.
+   Se esconde el idioma que no toca. Lo que no lleva lang se ve siempre. */
+html[data-lang="en"] body [lang="es"],
+html[data-lang="es"] body [lang="en"] { display: none !important; }
+
+/* ---------- Accesibilidad ---------- */
+/* Foco del teclado: doble anillo (negro + blanco) para que se vea sobre cualquier fondo */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--white);
+}
+/* Los títulos reciben el foco al pasar página, pero sin anillo (no son botones) */
+[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Enlace "Saltar al índice": invisible hasta que llegas con el tabulador */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
