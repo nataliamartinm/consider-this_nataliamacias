@@ -27,7 +27,7 @@
   align-items: center;
   gap: clamp(20px, 3vw, 40px);
   height: 56px;
-  padding: 0 250px 0 16px;
+  padding: 0 410px 0 16px;               /* hueco para los botones fijos: SCROLL | BOOK, EN | ES y CV */
   background: var(--white);
   border-bottom: 1px solid var(--ink);
   transition: transform .3s ease;
@@ -47,7 +47,7 @@
 }
 .s-bar__nav a:hover { border-bottom-color: currentColor; }
 @media (min-width: 900px) { .s-bar__nav { display: flex; } }
-@media (max-width: 600px) { .s-bar { padding-right: 236px; } }
+@media (max-width: 599px) { .s-bar { padding-right: 236px; } }   /* en el móvil el CV va abajo */
 @media (prefers-reduced-motion: reduce) { .s-bar { transition: none; } }
 
 /* ---------- Secciones ---------- */

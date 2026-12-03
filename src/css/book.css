@@ -355,6 +355,45 @@
 .lang-switch button:hover { color: var(--ink); }
 .lang-switch__bar { color: var(--grey-mid); }
 
+/* ---------- Botón DESCARGAR CV ----------
+   El mismo botón rosa de la contraportada (.btn-cv, pages.css). ".toggles" delante para ganar a
+   .btn-cv, que se carga después; los botones de la contraportada no cambian.
+   - Ordenador / tablet: en la fila de arriba, delante de SCROLL | BOOK, con el texto completo.
+   - Móvil (menos de 600 px): pequeño (flecha + CV), anclado abajo a la derecha.
+   Para que se vea sobre CUALQUIER fondo (blanco, rosa, negro, café, fotos…) lleva un anillo blanco
+   y una sombra suave: sobre fondos rosas u oscuros lo separa el anillo; sobre blanco, el rosa y la sombra. */
+.toggles { align-items: center; }
+.toggles__cv { display: flex; }                  /* el primero: delante de SCROLL | BOOK */
+.toggles .btn-cv--bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .7em 1.8em;                            /* el de la contraportada, un poco más bajo para la barra */
+  line-height: 1;
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 3px 10px rgba(0, 0, 0, .28);
+}
+.btn-cv__icon { width: 11px; height: 11px; flex: none; }
+.btn-cv__short,
+.toggles .btn-cv__icon { display: none; }
+
+@media (max-width: 599px) {
+  .toggles .btn-cv--bar {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    min-height: 40px;                             /* cómodo para el dedo */
+    padding: 0 16px 0 14px;
+    font-size: .6875rem;
+  }
+  /* En BOOK, por encima de la esquina doblada (56 px) que pasa la página */
+  .js[data-view="book"] .toggles .btn-cv--bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .btn-cv__long { display: none; }
+  .btn-cv__short,
+  .toggles .btn-cv__icon { display: inline; }
+}
+
 /* "Contents" con la misma letra que el resto de etiquetas */
 .nav__contents { font-family: var(--font-body); }
 

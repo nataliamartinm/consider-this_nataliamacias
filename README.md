@@ -5,7 +5,7 @@ Portfolio and CV of **Natalia Martín Macías** (*by nat*), designed as a magazi
 - **Two ways to read it:** *Scroll* (a normal web page, the default) and *Book* (a magazine whose pages turn by dragging or clicking the folded corners). The choice is remembered (`localStorage`) and `?view=book` / `?view=scroll` forces one.
 - **Bilingual EN / ES**, remembered between visits.
 - **Contents:** cover, editor's letter, six projects (Berillela, Botánica Curada, Madres Sin Límites, Late Batch, Phydelta, Inés Macías), next project (brand·it club, *coming soon*), *What I'm loving*, colophon and contact.
-- **Printable CV** at `/cv/` (`?lang=en` / `?lang=es`): an A4 sheet with a *Download PDF* button (the browser's "Save as PDF").
+- **Printable CV** at `/cv/` (`?lang=en` / `?lang=es`): an A4 sheet with a *Download PDF* button (the browser's "Save as PDF"). The CV button, always visible (in the top bar; at the bottom right on phones), opens it in the language of the site.
 - Fully static: HTML, CSS and JavaScript, no build step and no external requests (self-hosted fonts, SIL OFL). The only third party is the optional YouTube video of a project (`youtube-nocookie.com`).
 
 ## Structure
