@@ -6,19 +6,7 @@
   <title>CV · Natalia Martín Macías · by nat</title>
   <meta name="description" content="CV of Natalia Martín Macías: bilingual creative who builds brands from idea to launch.">
   <!-- Idioma: ?lang=en / ?lang=es (los botones de la revista) manda; si no, el guardado; si no, inglés -->
-  <script>
-    (function () {
-      var root = document.documentElement, lang = 'en';
-      try {
-        var saved = localStorage.getItem('consider-this-lang');
-        if (saved === 'en' || saved === 'es') lang = saved;
-      } catch (e) {}
-      var asked = (location.search.match(/[?&]lang=(en|es)/) || [])[1];
-      if (asked) lang = asked;
-      root.lang = lang;
-      root.dataset.lang = lang;
-    })();
-  </script>
+  <script src="../js/cv-boot.js"></script>
   <link rel="preload" href="../fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/cv.css">
@@ -161,21 +149,6 @@
     </footer>
   </main>
 
-  <script>
-    /* EN | ES y "Descargar PDF" (abre la ventana de imprimir: "Guardar como PDF") */
-    (function () {
-      var root = document.documentElement;
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
-      function apply(lang, save) {
-        root.lang = lang; root.dataset.lang = lang;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
-        document.title = (lang === 'es' ? 'CV · ' : 'CV · ') + 'Natalia Martín Macías · by nat';
-        if (save) { try { localStorage.setItem('consider-this-lang', lang); } catch (e) {} }
-      }
-      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setLang, true); }); });
-      apply(root.dataset.lang || 'en', false);
-      document.querySelector('[data-print]').addEventListener('click', function () { window.print(); });
-    })();
-  </script>
+  <script src="../js/cv.js"></script>
 </body>
 </html>

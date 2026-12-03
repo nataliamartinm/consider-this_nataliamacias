@@ -1,0 +1,37 @@
+# portainer/staging.stack.yml — STAGING (local network)
+# Consider This · nataliamacias.com: static site on nginx, published on a host port (no Traefik).
+# Useful to check a version on the local network before the DNS points to the PROD host.
+#
+# Deploy from a Git repository (Portainer → Stacks → Add stack → Repository):
+#   Repository URL : this repository or its Gitea mirror
+#   Reference      : refs/heads/main
+#   Compose path   : portainer/staging.stack.yml
+#
+# Prerequisites: the registry that holds the image added in Portainer → Registries (and trusted by
+# the Docker host if it is served over HTTP).
+#
+# Stack environment variables:
+#   IMAGE    — (required) image without tag: <registry host>/<owner>/nataliamacias-web
+#   VERSION  — image tag. Default latest. Pin a release (1.2.3) or a short SHA.
+#   WEB_PORT — host port. Default 8092.
+#
+# No "no-new-privileges": on some hosts it breaks the nginx entrypoint.
+
+services:
+
+  nataliamacias-web-staging:
+    image: ${IMAGE:?set IMAGE to <registry host>/<owner>/nataliamacias-web}:${VERSION:-latest}
+    pull_policy: always
+    container_name: nataliamacias-web-staging
+    ports:
+      - "${WEB_PORT:-8092}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

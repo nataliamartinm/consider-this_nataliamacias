@@ -8,24 +8,7 @@
   <!-- Antes de pintar nada: 1) "no-js" → "js" (sin JS, las páginas se ven una debajo de otra)
        2) recuperamos el idioma guardado, para que no "parpadee" el inglés
        3) recuperamos la vista guardada (SCROLL o BOOK) -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      root.classList.replace('no-js', 'js');
-      try {
-        var lang = localStorage.getItem('consider-this-lang');
-        if (lang === 'en' || lang === 'es') { root.lang = lang; root.dataset.lang = lang; }
-      } catch (e) {}
-      // 3) la vista: SCROLL (la principal) o BOOK. ?view=book en la dirección manda; si no, la guardada
-      var view = 'scroll';
-      try {
-        var saved = localStorage.getItem('consider-this-view');
-        if (saved === 'book' || saved === 'scroll') view = saved;
-      } catch (e) {}
-      var asked = (location.search.match(/[?&]view=(book|scroll)/) || [])[1];
-      root.dataset.view = asked || view;
-    })();
-  </script>
+  <script src="js/boot.js"></script>
   <link rel="preload" href="fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
