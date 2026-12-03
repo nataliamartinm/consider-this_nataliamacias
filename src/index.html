@@ -22,6 +22,13 @@
 
   <!-- BOTONES (arriba a la derecha, en las dos vistas): SCROLL | BOOK y EN | ES -->
   <div class="toggles">
+    <!-- DESCARGAR CV: el del idioma de la web (el CSS esconde el otro, como todos los textos EN/ES).
+         Mismo estilo que los botones del CV de la contraportada (.btn-cv). Arriba, delante de
+         SCROLL | BOOK; en el móvil, pequeño y abajo a la derecha (css/book.css). -->
+    <div class="toggles__cv">
+      <a class="btn-cv btn-cv--bar" lang="en" hreflang="en" href="cv/index.html?lang=en" target="_blank" rel="noopener" aria-label="Download CV (English)"><svg class="btn-cv__icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1v7M3 5.2 6 8.2l3-3M1.5 10.8h9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="btn-cv__long">Download CV</span><span class="btn-cv__short">CV</span></a>
+      <a class="btn-cv btn-cv--bar" lang="es" hreflang="es" href="cv/index.html?lang=es" target="_blank" rel="noopener" aria-label="Descargar CV (español)"><svg class="btn-cv__icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1v7M3 5.2 6 8.2l3-3M1.5 10.8h9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="btn-cv__long">Descargar CV</span><span class="btn-cv__short">CV</span></a>
+    </div>
     <div class="lang-switch view-switch" role="group" aria-label="View / Vista" data-label-en="View" data-label-es="Vista">
       <button type="button" data-set-view="scroll" aria-pressed="true" aria-label="Scroll view" data-label-en="Scroll view" data-label-es="Vista con scroll">Scroll</button>
       <span class="lang-switch__bar" aria-hidden="true">|</span>
