@@ -1,7 +1,7 @@
 /* =========================================================
    CV · la hoja A4 imprimible (site/cv/).
    En pantalla: una hoja blanca sobre gris frío. Al imprimir
-   ("Descargar PDF" → Guardar como PDF): la misma hoja, A4, una página.
+   ("Imprimir", y scripts/build-cv-pdf.sh para los PDF): la misma hoja, A4, una página.
    La hoja mide EXACTAMENTE un A4 (210 × 297 mm), así lo que ves
    en pantalla es lo que sale en el PDF.
    ========================================================= */
@@ -55,6 +55,8 @@
   cursor: pointer;
 }
 .btn-pdf:hover { background: var(--ink); color: var(--white); }
+a.btn-pdf { display: inline-flex; align-items: center; text-decoration: none; }
+.btn-pdf--ghost { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }   /* "Imprimir": contorno, el rosa es para descargar */
 
 /* ---------- La hoja ---------- */
 .cv {
@@ -162,6 +164,11 @@
   .cv__date { font-size: 11px; }
   .cv__foot { margin-top: 32px; font-size: 11px; }
   .cv-tools__back { font-size: 10px; letter-spacing: .12em; }
+  .cv-tools__right { gap: 8px; }
+  .btn-pdf { padding: .6em 1em; letter-spacing: .1em; }
+}
+@media screen and (max-width: 520px) {
+  .btn-pdf--ghost { display: none; }   /* en el móvil no cabe; se imprime poco desde el teléfono */
 }
 
 /* ---------- Al imprimir: solo la hoja, con sus colores ---------- */

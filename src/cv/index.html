@@ -9,11 +9,11 @@
   <script src="../js/cv-boot.js"></script>
   <link rel="preload" href="../fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/cv.css">
+  <link rel="stylesheet" href="../css/cv.css?v=2">
 </head>
 <body class="cv-page">
 
-  <!-- Barra de pantalla (no se imprime): volver, EN | ES y descargar PDF -->
+  <!-- Barra de pantalla (no se imprime): volver, EN | ES, imprimir y descargar PDF -->
   <div class="cv-tools" role="group" aria-label="CV">
     <a class="cv-tools__back" href="../index.html"><span aria-hidden="true">←</span> <span lang="en">Back to the magazine</span><span lang="es">Volver a la revista</span></a>
     <div class="cv-tools__right">
@@ -22,7 +22,9 @@
         <span aria-hidden="true">|</span>
         <button type="button" data-set-lang="es" aria-pressed="false" aria-label="Español">ES</button>
       </div>
-      <button class="btn-pdf" type="button" data-print><span lang="en">Download PDF</span><span lang="es">Descargar PDF</span></button>
+      <button class="btn-pdf btn-pdf--ghost" type="button" data-print><span lang="en">Print</span><span lang="es">Imprimir</span></button>
+      <!-- PDFs ya hechos (scripts/build-cv-pdf.sh): cv.js pone el del idioma que se ve -->
+      <a class="btn-pdf" data-download href="../assets/pdf/cv/natalia-martin-macias-cv-en.pdf" download="Natalia-Martin-Macias-CV-EN.pdf"><span lang="en">Download PDF</span><span lang="es">Descargar PDF</span></a>
     </div>
   </div>
 
@@ -149,6 +151,6 @@
     </footer>
   </main>
 
-  <script src="../js/cv.js"></script>
+  <script src="../js/cv.js?v=2"></script>
 </body>
 </html>

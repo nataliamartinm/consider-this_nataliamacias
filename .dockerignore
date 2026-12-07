@@ -8,3 +8,4 @@ docker-compose.yml
 portainer
 **/.DS_Store
 **/Thumbs.db
+scripts
