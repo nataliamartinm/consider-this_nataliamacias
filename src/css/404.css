@@ -1,0 +1,25 @@
+/* =========================================================
+   404 · página de error (src/404.html)
+   ========================================================= */
+
+.notfound {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--turquoise);
+  text-align: center;
+}
+.notfound p { margin: 0; }
+.notfound__code { font-size: clamp(140px, 34vw, 380px); margin: 20px 0 24px; }
+.notfound__line { font-size: clamp(22px, 4vw, 36px); }
+.notfound__back {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.notfound__back:hover { text-decoration: underline; }

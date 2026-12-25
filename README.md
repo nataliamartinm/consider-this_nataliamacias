@@ -14,7 +14,8 @@ Portfolio and CV of **Natalia Martín Macías** (*by nat*), designed as a magazi
 src/                     the website (served as-is)
   index.html             the magazine (Scroll and Book views)
   cv/index.html          the CV
-  css/                   base, scroll, book, pages, cv
+  404.html               error page (nginx serves it with a 404 status)
+  css/                   base, scroll, book, pages, cv, 404
   js/
     content.js           ALL the texts, projects and photos (EN + ES): edit this one to change the site
     render.js            builds the magazine pages from content.js
@@ -55,7 +56,7 @@ docker compose up -d --build
 docker compose down
 ```
 
-Health check endpoint: `/healthz`. Unknown paths redirect to the home page; missing static files return a real 404.
+Health check endpoint: `/healthz`. Unknown paths and missing files return a real 404 with the site's own error page (`src/404.html`).
 
 ## Deploy (Docker + Portainer + Traefik)
 
